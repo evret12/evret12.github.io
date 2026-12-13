@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "lang": "zh-CN",
+  "name": "Cobbl · 上海声音地图",
+  "short_name": "Cobbl",
+  "description": "在上海的街巷、水岸和公园收集、整理与聆听环境声。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdfbf5",
+  "theme_color": "#fbf8f1",
+  "icons": [
+    {"src":"./icons/cobbl-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icons/cobbl-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./icons/cobbl-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

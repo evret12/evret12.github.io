@@ -1,0 +1,47 @@
+[
+  {
+    "id": "demo-bund",
+    "place": "外滩",
+    "district": "黄浦区",
+    "title": "江上汽笛",
+    "category": "江河海岸",
+    "note": "用缓慢起伏的噪声模拟江水，两次低音和弦模拟远处的船笛。",
+    "seconds": 22,
+    "file": "bund.wav",
+    "sha256": "74d13c586dcc3da726c3133235e341e0cdb0cde28554b68235ad41b82e5a4172",
+    "isDemo": true,
+    "source": "synthesis",
+    "review": "excluded",
+    "label": "演示音频 · 非现场录音"
+  },
+  {
+    "id": "demo-wukang",
+    "place": "武康路",
+    "district": "徐汇区",
+    "title": "梧桐下的车铃",
+    "category": "街巷生活",
+    "note": "用不同频率的短音叠出车铃，滤波噪声模拟车轮和风声。",
+    "seconds": 18,
+    "file": "wukang.wav",
+    "sha256": "5332eae921ae655aa873dc3b98704ac321358901b9571f4907c79e6106585106",
+    "isDemo": true,
+    "source": "synthesis",
+    "review": "excluded",
+    "label": "演示音频 · 非现场录音"
+  },
+  {
+    "id": "demo-century",
+    "place": "世纪公园",
+    "district": "浦东新区",
+    "title": "林间鸟鸣",
+    "category": "自然环境",
+    "note": "用短促的滑音模拟鸟鸣，底层铺上轻缓的风声。",
+    "seconds": 24,
+    "file": "century.wav",
+    "sha256": "c8190a459e7c6a82ba4b08f06d777b5a8646043923244d2a8f8a7870e220d6c9",
+    "isDemo": true,
+    "source": "synthesis",
+    "review": "excluded",
+    "label": "演示音频 · 非现场录音"
+  }
+]
