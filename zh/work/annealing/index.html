@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>退火与最大割 — Elton Liu</title>
+  <meta name="description" content="比较两种在图上寻找划分方案的搜索方法。">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="canonical" href="https://evret12.github.io/zh/work/annealing/">
+  <link rel="alternate" hreflang="en" href="https://evret12.github.io/work/annealing/">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+
+
+</head>
+<body class="detail" id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="shell">
+    <a class="brand" href="/zh/" aria-label="evret12 · Elton Liu 首页"><img src="/assets/mark.svg" width="34" height="32" alt="">evret12</a>
+    <nav aria-label="主导航">
+      <a href="/zh/#work">项目</a>
+      <a href="/zh/about/">关于</a>
+      <a href="/zh/cv.html">CV <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="lang" href="/work/annealing/" hreflang="en" lang="en"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 12h18"/></svg>EN</a>
+    </nav>
+  </header>
+  <main id="main" class="shell">
+    <a class="inline back" href="/zh/#work"><svg class="icon left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>全部项目</a>
+    <article>
+      <div class="project-head">
+        <div>
+          <p class="kicker">仿真 · 仿真项目</p>
+          <h1>退火与最大割</h1>
+          <p class="intro">比较两种在图上寻找划分方案的搜索方法。</p>
+          <div class="tech">Ising · Max-Cut</div>
+        </div>
+        <figure><div class="art annealing" style="--transition:cover-annealing"><img alt="" width="1152" height="720" loading="eager" src="/assets/covers/annealing.webp"></div><figcaption>项目示意图</figcaption></figure>
+      </div>
+      <div class="story"><section><h2>研究问题</h2><p>把网络分成两组，让尽可能多的边跨过分界线。对单个节点有利的决定，可能会让相邻节点更难安排。</p></section><section><h2>做法</h2><p>我把最大割写成伊辛模型，比较经典模拟退火与通过路径积分蒙特卡洛实现的量子退火仿真。</p></section><section><h2>观察与局限</h2><p>两种方法都运行在经典硬件上。我关心的是能量景观与计算预算如何影响搜索过程。</p></section></div>
+    </article>
+    <a class="next" href="/zh/work/perception/">
+      <span>下一个项目</span>
+      <strong>感知音频 <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong>
+    </a></main>
+  <footer class="shell" id="contact">
+    <div class="foot">
+      <div><h2>联系我</h2>
+        <a href="mailto:eltonlds@163.com">eltonlds@163.com</a>
+        <a href="mailto:eltonliu0616@gmail.com">eltonliu0616@gmail.com</a>
+      </div>
+      <div class="social">
+        <a href="https://github.com/evret12">GitHub <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://www.instagram.com/evret12/">Instagram <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <span>Discord · evret12</span>
+      </div>
+    </div>
+    <div class="end"><span>© 2026 Elton Liu</span><a href="#top">回到顶部<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </footer>
+</body>
+</html>

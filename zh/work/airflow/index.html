@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>露台风场 — Elton Liu</title>
+  <meta name="description" content="哪些风扇布局值得再做一次高成本仿真？">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="canonical" href="https://evret12.github.io/zh/work/airflow/">
+  <link rel="alternate" hreflang="en" href="https://evret12.github.io/work/airflow/">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+
+  <script defer src="/assets/exhibit.js"></script>
+</head>
+<body class="detail" id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="shell">
+    <a class="brand" href="/zh/" aria-label="evret12 · Elton Liu 首页"><img src="/assets/mark.svg" width="34" height="32" alt="">evret12</a>
+    <nav aria-label="主导航">
+      <a href="/zh/#work">项目</a>
+      <a href="/zh/about/">关于</a>
+      <a href="/zh/cv.html">CV <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="lang" href="/work/airflow/" hreflang="en" lang="en"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 12h18"/></svg>EN</a>
+    </nav>
+  </header>
+  <main id="main" class="shell">
+    <a class="inline back" href="/zh/#work"><svg class="icon left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>全部项目</a>
+    <article>
+      <div class="project-head">
+        <div>
+          <p class="kicker">仿真 · 论文草稿</p>
+          <h1>露台风场</h1>
+          <p class="intro">哪些风扇布局值得再做一次高成本仿真？</p>
+          <div class="tech">CFD · Python · Thermal comfort</div>
+        </div>
+        <figure><div class="art airflow" style="--transition:cover-airflow"><img alt="" width="1152" height="720" loading="eager" src="/assets/covers/airflow.webp"></div><figcaption>项目示意图</figcaption></figure>
+      </div>
+      <div class="story"><section><h2>研究问题</h2><p>一个露台有十八个座位和两个主要风向。取平均值容易掩盖几乎没有降温的座位。我想知道，快速筛选模型会怎样影响下一步要检查的布局。</p></section><section><h2>做法</h2><p>我把分区模型与已有的稳态流场仿真作比较，固定各座位的热历史。规则要求每种风向下都至少有十五个座位达到降温目标。</p></section><section id="demo" hidden data-kind="airflow">
+        <h2>动手试试</h2>
+        <div>
+          <p>切换两个示例风向。实心座位表示达标。两个风向各自都需要至少 15 个座位达标。</p>
+          <div class="instrument">
+            <canvas width="1440" height="520" aria-hidden="true"></canvas>
+            <label for="parameter">风向 <output for="parameter"></output></label>
+            <input id="parameter" type="range" min="0" max="1" value="0">
+          </div>
+          <small>使用合成数据的交互示意</small>
+        </div>
+      </section><section><h2>观察与局限</h2><p>校准改善了许多局部风速估计，入围名单却没有改变。完成详细评估的风向组合中，没有布局同时通过两种风向。这项研究只涉及一个模拟露台，未收敛的案例不参与判定。</p></section></div>
+    </article>
+    <a class="next" href="/zh/work/scoring/">
+      <span>下一个项目</span>
+      <strong>何时评分 <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong>
+    </a></main>
+  <footer class="shell" id="contact">
+    <div class="foot">
+      <div><h2>联系我</h2>
+        <a href="mailto:eltonlds@163.com">eltonlds@163.com</a>
+        <a href="mailto:eltonliu0616@gmail.com">eltonliu0616@gmail.com</a>
+      </div>
+      <div class="social">
+        <a href="https://github.com/evret12">GitHub <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://www.instagram.com/evret12/">Instagram <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <span>Discord · evret12</span>
+      </div>
+    </div>
+    <div class="end"><span>© 2026 Elton Liu</span><a href="#top">回到顶部<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </footer>
+</body>
+</html>

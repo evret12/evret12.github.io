@@ -1,0 +1,83 @@
+humloom / sound / Software / 软件原型 / JUCE · C++ · MIDI
+Humloom|Humloom
+Turn a hummed melody or a beatboxed rhythm into editable MIDI.|把哼唱和口技变成能继续编辑的 MIDI。
+By the time I open a piano roll and find the first note, I can lose the rhythm of a melody. I wanted to sing it once, hear it on an instrument and fix the few notes that were off.|等我打开钢琴卷帘、找到第一个音，脑子里的节奏可能已经变了。我希望先唱一遍，换个音色听，再去改唱得不准的地方。
+Humloom 1.4 separates melody and percussion takes. In the drum editor, a detected hit can move to another drum, snap partway to the beat or stay exactly where it landed. The Windows prototype exports MIDI and WAV and includes a VST3 build.|Humloom 1.4 分开录制旋律与打击乐。鼓点可以换行、按比例靠近节拍，也可以保留原来的微小时差。Windows 原型支持 MIDI 和 WAV 导出，并有 VST3 版本。
+I checked isolated kicks, snares and closed hi-hats from four held-out performers. The detector found the timing more reliably than the drum type. Free improvisation and overlapping sounds still need separate tests.|我用四位未参与调参的表演者的单类底鼓、军鼓和闭镲录音做了检查。起音时间比鼓件类别更容易识别，自由混打和同时发声还需要单独测试。
+
+cobbl / sound / Live map / 在线应用 / Web Audio · Shanghai
+Cobbl|Cobbl 上海声音地图
+Explore Shanghai through sound, from Wukang Road to the Bund.|从武康路到外滩，沿着声音逛上海。
+What would I remember about a walk if I left the camera at home? Cobbl puts a listening point on a map and lets the sound carry the memory of a place.|如果散步时不带相机，我还会记住什么？我把聆听点放在地图上，让声音唤起对一个地方的记忆。
+The map connects the Bund, Wukang Road and Century Park to a player. You can move between the map and the list, then record a place of your own. New recordings stay on your device by default.|地图把外滩、武康路与世纪公园连接到播放器。你可以在地图和列表之间切换，也能记录自己的地点。新录音默认留在本机。
+The three examples are synthesized sketches. They let you try the map without implying that a particular sound was recorded on location.|三个示例都是合成的声音速写，可用来体验地图。它们没有被当作现场实录。
+
+splats / graphics / Experiment / 实验 / CUDA · 3DGS · CLIP
+PrioriFastLGS|PrioriFastLGS
+Search a 3D scene with words and inspect the answer from a new angle.|用文字搜索三维场景，再换一个视角检查结果。
+It is easy to recognize a bowl in a photograph. Asking for the same bowl from a different camera turns recognition into a question about geometry.|在一张照片里找到碗很直观。换一台相机再问同一个问题，识别就和几何联系起来了。
+I attach compact visual features to 3D Gaussians, render them from a new camera and compare the decoded features with a text query. The Ramen experiment reserved seven annotated views for evaluation.|我把压缩后的视觉特征附在三维高斯上，从新的相机位置渲染，再把解码后的特征与文本查询比较。Ramen 实验留出七个有标注的视角用于评估。
+The views share reconstruction geometry. A fixed area for retrieval also changes the score for small objects. I use these runs to diagnose the pipeline and keep them separate from published benchmark rankings.|不同视角共享重建几何，固定的检索面积也会影响小物体的分数。我用这些结果诊断流程，没有把它们放进已发表的基准排名。
+
+airflow / simulation / Manuscript draft / 论文草稿 / CFD · Python · Thermal comfort
+Patio airflow|露台风场
+Which fan layouts deserve a second, more expensive simulation?|哪些风扇布局值得再做一次高成本仿真？
+A patio has eighteen seats and two prevailing wind directions. A simple average can hide the seats that receive almost no cooling. I asked how a fast screening model changes the designs we choose to inspect.|一个露台有十八个座位和两个主要风向。取平均值容易掩盖几乎没有降温的座位。我想知道，快速筛选模型会怎样影响下一步要检查的布局。
+I compared a zonal model with archived steady-flow simulations, keeping each seat’s thermal history fixed. The decision rule required at least fifteen seats to meet the cooling target in each wind direction.|我把分区模型与已有的稳态流场仿真作比较，固定各座位的热历史。规则要求每种风向下都至少有十五个座位达到降温目标。
+Calibration improved many local speed estimates but left the shortlist unchanged. None of the fully evaluated pairs passed the detailed two-wind check. The study covers one simulated patio and excludes unconverged cases from decisions.|校准改善了许多局部风速估计，入围名单却没有改变。完成详细评估的风向组合中，没有布局同时通过两种风向。这项研究只涉及一个模拟露台，未收敛的案例不参与判定。
+
+scoring / learning / Research draft / 研究草稿 / World models · Planning
+When to score|何时评分
+A few frames can change how a planner ranks the same action.|把评分时刻挪动几帧，同一个动作的排名就可能改变。
+A paddle reaches the ball. A moment later the ball has bounced away. A planner that measures distance only at the last frame can penalize a perfectly timed interception.|挡板接住球，下一刻球就弹开了。如果只在最后一帧测量距离，时机恰好的拦截也可能受到惩罚。
+I compared scoring at the event with scoring at a fixed horizon in Pong, Breakout and Ms. Pac-Man. I paired starting states across model and planner settings so that timing could be changed on its own.|我在 Pong、Breakout 和 Ms. Pac-Man 中比较事件时刻与固定终点的评分。不同模型和规划器共用配对的初始状态，以便单独改变评分时机。
+In these runs, changing the scoring rule often had a larger effect than switching the predictive model. That makes the evaluation rule part of the experiment whenever I compare planners.|在这些实验里，改变评分规则的影响常常超过更换预测模型。现在比较规划器时，我也会把评估规则作为实验变量。
+
+pomoflow / sound / Team prototype / 团队原型 / PPG · BLE · Audio
+PomoFlow|PomoFlow
+A focus timer that can adapt its soundtrack to sensor input.|让专注计时器里的背景声跟随传感器输入变化。
+During a study session, even opening a playlist can break concentration. Our team explored whether a focus timer could change the music gradually while a student kept working.|学习过程中，打开歌单本身就会打断思路。我们尝试让专注计时器在学习者继续工作时逐渐调整音乐。
+The project combines a wired physiological sensor prototype with a player that can replay simulated inputs. We worked on pulse and skin conductance signals, a Bluetooth interface and controls for playback speed, gain and tone.|项目把有线生理信号采集原型与可以回放模拟输入的播放器结合起来。我们探索了脉搏、皮电信号、蓝牙接口，以及播放速度、增益与音色控制。
+We can test the interface and playback logic with recorded or simulated traces. Continuous operation on a wearable and any effect on attention remain open questions.|录制或模拟的信号可用于检查界面和播放逻辑。可穿戴设备能否持续运行、是否影响注意力，仍需验证。
+
+litho / graphics / Team prototype / 团队原型 / Computer vision · Voxels
+LithoAI|LithoAI 砚台识别
+Identify a Chinese inkstone and estimate its volume from a single photograph.|从单张照片辨认中国砚台，并估计它的三维形体。
+A photograph can show surface texture and the shape of an ink pool, but it hides the underside of the stone. We split the project into two questions. What kind of inkstone is this, and what shape might it have?|照片可以显示表面纹理和砚池轮廓，却看不到砚台底部。团队把问题分为两步。它属于哪一类名砚？它可能是什么形状？
+The team paired image classification across four traditional Chinese inkstone families with a voxel reconstruction. A grid of occupied cells gives us a way to inspect the predicted shape from different sides.|我们结合了四大名砚图像分类与体素重建。用网格记录空间中的占用情况，就能从不同角度检查预测形体。
+A plausible back surface is still an inference. The reconstruction is useful for exploring a hypothesis about shape, while a physical measurement would require additional views or a scan.|合理的背面仍然是推断结果。重建可以用来探索形状假设，真正的尺寸测量还需要更多视角或扫描。
+
+listeners / sound / Research draft / 研究草稿 / ARAUSv2 · CLAP
+A change of listeners|换一组听众
+Would another group of listeners choose the same sound to add?|换一组听众，还会选出同一种声音吗？
+A model may predict that one city soundscape is more pleasant than another. Choosing what to add to a particular recording asks a harder question about small differences within the same scene.|模型也许能预测哪段城市声景更悦耳。但给同一段录音挑选要添加的声音，需要辨别同一场景内部的细微差异。
+I separated the people whose ratings guided a choice from those whose ratings evaluated it. I also compared a frozen audio model with simpler policies based on the kind of sound and its level.|我把用于选择方案的听众和用于评价方案的听众分开，再将冻结的音频模型与只考虑声音类别和音量的简单策略比较。
+The apparent benefit weakened when listeners changed. Across the tested budgets, uncertainty intervals included zero for the model’s extra value over the simpler policy.|更换听众后，原先看起来的收益减弱了。在测试过的预算下，模型相对简单策略的额外价值区间都包含零。
+
+probes / learning / Theory in progress / 理论研究 / Identification · Mechanics
+Reachability and prediction|可达性与预测
+What can a short sequence of local measurements tell us about a distant point?|短程的局部测量能告诉我们远处的什么信息？
+Imagine tapping a plate near one edge and trying to predict its response at the other. If each new plate has a different mass distribution, measuring the two ends on different plates loses a crucial connection.|在一块板的一端轻敲，试着预测另一端的响应。如果每块板的质量分布不同，分别测量两块板的两端就会丢失关键联系。
+I study a restricted rigid-body model where each episode keeps one object fixed. The distance a probe can move limits which responses can be measured together.|我研究一个受限的刚体模型，每轮测量都使用同一物体。探针能移动多远，决定了哪些响应可以被共同观测。
+The analysis concerns conditional averages under these assumptions. It does not recover every property of an individual object. The proof and its relation to earlier work are still under review.|分析对象是这些假设下的条件均值，无法恢复每个物体的全部性质。推导及其与既有工作的关系仍在核对。
+
+stage / sound / Team study / 团队研究 / Survey design · Listening
+Before the talk|上台之前
+Designing a listening study for the minutes before a presentation.|为上台前的几分钟设计一项聆听研究。
+Preparing to speak in front of classmates creates a different listening context from studying alone. In our CTB project, we focused on what students experience just before presenting.|在同学面前准备发言，与独自学习时的聆听情境不同。CTB 团队把问题聚焦在学生即将上台的几分钟。
+We reviewed work on anticipatory stress and music, then designed a questionnaire around situations, listening habits and the ways students already prepare. These questions guide what a later listening comparison should measure.|我们查阅预期压力与音乐的文献，围绕具体情境、聆听习惯和已有准备方法设计问卷。这些问题帮助我们界定后续聆听比较应该测量什么。
+The survey describes experiences and preferences. Testing whether a sound changes the experience would require a separate controlled study.|问卷描述体验与偏好。要检验一种声音是否改变体验，还需要单独设计对照研究。
+
+loops / sound / Listening study design / 听评设计 / Audio synthesis · Listening
+A finite library|有限录音池
+How long can a short collection of recordings feel fresh?|一小组录音能让人听多久才觉得重复？
+A loop can have a perfectly smooth join and still become recognizable after a minute. I wanted to separate a tiny audible seam from the longer memory of hearing the same material twice.|一段循环的接缝可以很平滑，但一分钟后，人仍可能认出重复。我想把局部的接缝感与长时间尺度的重复感分开。
+I varied the size of the recording pool, the reuse schedule and the starting state of the generator. I prepared blinded pairs of excerpts with separate questions about joins, repetition and naturalness.|我改变素材池大小、复用顺序和生成器初始状态，制作了盲听配对片段，分别询问接缝、重复感和自然度。
+The comparisons and listening materials are prepared. A listener preference claim has to wait for responses. The Shanghai map is a separate way to explore the recordings idea.|比较流程与听评材料已经准备好。偏好判断仍需等待听众反馈。上海声音地图则从另一个角度探索声音素材。
+
+flight / simulation / Reproduction / 复现实验 / AirSim · PX4
+Flight in gusts|阵风中的飞行
+Track a figure eight while the wind changes underneath the controller.|在变化的风场里追踪一条八字轨迹。
+When a simulated drone drifts, the cause might be the wind estimate, a delayed command or both. I wanted to see the trajectory and the timing of the control loop together.|仿真无人机偏离轨迹，可能源于风速估计、控制指令延迟，或两者共同作用。我想把轨迹与控制循环的耗时放在一起检查。
+In an AirSim and PX4 reproduction study inspired by Neural-Fly, I compared three compensation settings on the same repeated figure eight. I kept the initial lap separate and recorded timing alongside tracking error.|在参考 Neural-Fly 的 AirSim 与 PX4 复现实验中，我让三种补偿设置反复飞行相同的八字轨迹，分开处理第一圈，并同时记录控制耗时和跟踪误差。
+The comparison is specific to this simulation and controller configuration. Real aircraft, real wind and the original flight protocol remain outside the test.|比较只适用于这套仿真与控制器配置。真机、真实风场和原论文的飞行流程仍在测试范围之外。

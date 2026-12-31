@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#07665d" stroke-width="2.2" stroke-linecap="round">
-  <path id="wave" d="M2 14C10 14 11 4 19 4S29 14 38 14"/>
-  <use href="#wave" y="5.4"/>
-  <use href="#wave" y="10.8"/>
-  <use href="#wave" y="16.2"/>
-  <use href="#wave" y="21.6"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 40" fill="#204aff"><path d="M12 2h30l-6 9H6zM6 15h30l-6 9H0zm0 13h30l-6 9H0z"/></svg>

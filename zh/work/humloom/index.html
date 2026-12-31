@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Humloom — Elton Liu</title>
+  <meta name="description" content="把哼唱和口技变成能继续编辑的 MIDI。">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="canonical" href="https://evret12.github.io/zh/work/humloom/">
+  <link rel="alternate" hreflang="en" href="https://evret12.github.io/work/humloom/">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+
+  <script defer src="/assets/exhibit.js"></script>
+</head>
+<body class="detail" id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="shell">
+    <a class="brand" href="/zh/" aria-label="evret12 · Elton Liu 首页"><img src="/assets/mark.svg" width="34" height="32" alt="">evret12</a>
+    <nav aria-label="主导航">
+      <a href="/zh/#work">项目</a>
+      <a href="/zh/about/">关于</a>
+      <a href="/zh/cv.html">CV <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="lang" href="/work/humloom/" hreflang="en" lang="en"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 12h18"/></svg>EN</a>
+    </nav>
+  </header>
+  <main id="main" class="shell">
+    <a class="inline back" href="/zh/#work"><svg class="icon left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>全部项目</a>
+    <article>
+      <div class="project-head">
+        <div>
+          <p class="kicker">声音 · 软件原型</p>
+          <h1>Humloom</h1>
+          <p class="intro">把哼唱和口技变成能继续编辑的 MIDI。</p>
+          <div class="tech">JUCE · C++ · MIDI</div>
+        </div>
+        <figure><div class="art humloom" style="--transition:cover-humloom"><img alt="" width="1152" height="720" loading="eager" src="/assets/covers/humloom.webp"></div><figcaption>项目示意图</figcaption></figure>
+      </div>
+      <div class="story"><section><h2>研究问题</h2><p>等我打开钢琴卷帘、找到第一个音，脑子里的节奏可能已经变了。我希望先唱一遍，换个音色听，再去改唱得不准的地方。</p></section><section><h2>做法</h2><p>Humloom 1.4 分开录制旋律与打击乐。鼓点可以换行、按比例靠近节拍，也可以保留原来的微小时差。Windows 原型支持 MIDI 和 WAV 导出，并有 VST3 版本。</p></section><section id="demo" hidden data-kind="humloom">
+        <h2>动手试试</h2>
+        <div>
+          <p>拖动滑块，让每个起音逐渐靠近网格线。空心标记保留原始时刻。</p>
+          <div class="instrument">
+            <canvas width="1440" height="520" aria-hidden="true"></canvas>
+            <label for="parameter">量化强度 <output for="parameter"></output></label>
+            <input id="parameter" type="range" min="0" max="100" value="40">
+          </div>
+          <small>使用合成数据的交互示意</small>
+        </div>
+      </section><section><h2>观察与局限</h2><p>我用四位未参与调参的表演者的单类底鼓、军鼓和闭镲录音做了检查。起音时间比鼓件类别更容易识别，自由混打和同时发声还需要单独测试。</p></section></div>
+    </article>
+    <a class="next" href="/zh/work/cobbl/">
+      <span>下一个项目</span>
+      <strong>Cobbl 上海声音地图 <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong>
+    </a></main>
+  <footer class="shell" id="contact">
+    <div class="foot">
+      <div><h2>联系我</h2>
+        <a href="mailto:eltonlds@163.com">eltonlds@163.com</a>
+        <a href="mailto:eltonliu0616@gmail.com">eltonliu0616@gmail.com</a>
+      </div>
+      <div class="social">
+        <a href="https://github.com/evret12">GitHub <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://www.instagram.com/evret12/">Instagram <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <span>Discord · evret12</span>
+      </div>
+    </div>
+    <div class="end"><span>© 2026 Elton Liu</span><a href="#top">回到顶部<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </footer>
+</body>
+</html>

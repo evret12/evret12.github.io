@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>摆的数字孪生 — Elton Liu</title>
+  <meta name="description" content="用少量轨迹数据修正一个简化仿真器。">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="canonical" href="https://evret12.github.io/zh/work/pendulum/">
+  <link rel="alternate" hreflang="en" href="https://evret12.github.io/work/pendulum/">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+
+  <script defer src="/assets/exhibit.js"></script>
+</head>
+<body class="detail" id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="shell">
+    <a class="brand" href="/zh/" aria-label="evret12 · Elton Liu 首页"><img src="/assets/mark.svg" width="34" height="32" alt="">evret12</a>
+    <nav aria-label="主导航">
+      <a href="/zh/#work">项目</a>
+      <a href="/zh/about/">关于</a>
+      <a href="/zh/cv.html">CV <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="lang" href="/work/pendulum/" hreflang="en" lang="en"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 12h18"/></svg>EN</a>
+    </nav>
+  </header>
+  <main id="main" class="shell">
+    <a class="inline back" href="/zh/#work"><svg class="icon left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>全部项目</a>
+    <article>
+      <div class="project-head">
+        <div>
+          <p class="kicker">仿真 · 基准原型</p>
+          <h1>摆的数字孪生</h1>
+          <p class="intro">用少量轨迹数据修正一个简化仿真器。</p>
+          <div class="tech">Mechanics · MPC</div>
+        </div>
+        <figure><div class="art pendulum" style="--transition:cover-pendulum"><img alt="" width="1152" height="720" loading="eager" src="/assets/covers/pendulum.webp"></div><figcaption>项目示意图</figcaption></figure>
+      </div>
+      <div class="story"><section><h2>研究问题</h2><p>摩擦或指令延迟有偏差时，模拟摆会逐渐失去同步。短时间的校准能解释多少漂移？</p></section><section><h2>做法</h2><p>我比较了拟合物理参数、直接预测下一状态、学习角加速度修正项三种方案。长程预测和模型预测控制对修正项提出不同要求。</p></section><section id="demo" hidden data-kind="pendulum">
+        <h2>动手试试</h2>
+        <div>
+          <p>两条轨迹从相同位置出发。改变其中一条的频率，观察微小的误差如何累积。</p>
+          <div class="instrument">
+            <canvas width="1440" height="520" aria-hidden="true"></canvas>
+            <label for="parameter">频率偏差 <output for="parameter"></output></label>
+            <input id="parameter" type="range" min="0" max="15" value="5">
+          </div>
+          <small>使用合成数据的交互示意</small>
+        </div>
+      </section><section><h2>观察与局限</h2><p>参考轨迹由更高保真的仿真器提供。检验真实迁移还需要来自实体摆的记录。</p></section></div>
+    </article>
+    <a class="next" href="/zh/work/basis/">
+      <span>下一个项目</span>
+      <strong>控制的组合 <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong>
+    </a></main>
+  <footer class="shell" id="contact">
+    <div class="foot">
+      <div><h2>联系我</h2>
+        <a href="mailto:eltonlds@163.com">eltonlds@163.com</a>
+        <a href="mailto:eltonliu0616@gmail.com">eltonliu0616@gmail.com</a>
+      </div>
+      <div class="social">
+        <a href="https://github.com/evret12">GitHub <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://www.instagram.com/evret12/">Instagram <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <span>Discord · evret12</span>
+      </div>
+    </div>
+    <div class="end"><span>© 2026 Elton Liu</span><a href="#top">回到顶部<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </footer>
+</body>
+</html>

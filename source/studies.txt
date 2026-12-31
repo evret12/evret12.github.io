@@ -1,0 +1,97 @@
+transitions / learning / Simulation study / 仿真研究 / Dynamics · Control
+Which transitions help?|哪些转移有用？
+Choosing training examples for a simulated robot arm.|为仿真机械臂挑选训练样本。
+A robot can reach a joint limit on one axis while the other joints still move freely. Should a learning system throw away the entire observation?|机械臂的一个关节到达限位时，其他关节仍能活动。学习系统应该放弃这整条观测吗？
+I explored this question with a seven-joint Pusher task. Instead of requiring all joints to pass one filter, the model can use the parts of each movement that are informative for particular joints.|我用七关节 Pusher 任务探索这个问题。模型可以按关节利用每次运动中的有效信息，避免要求所有关节同时通过一道筛选。
+Controller error gives a second view of data quality beyond next-step prediction. The study is confined to simulated control and joint limits.|除了单步预测，控制误差也提供了衡量数据质量的角度。研究范围限定在仿真控制与关节限位。
+
+reuse / learning / Survey draft / 综述草稿 / Robotics · Graphics · Systems
+Representation reuse|表征复用
+Why a robot that sees a cup handle might still fail to grasp it.|机器人认出了杯柄，为什么仍可能抓不住？
+Recognizing a handle and knowing whether a finger fits require different information. I used examples like this to ask what one task can inherit from another.|识别杯柄和判断手指能否穿过杯柄，需要的信息不同。我从这类例子出发，研究一个任务能从另一个任务继承什么。
+I compared examples from graphics, robotics, world models, digital twins and systems engineering. For each handoff I asked what the next component needs and how it can access that information.|我比较图形学、机器人、世界模型、数字孪生与系统工程的案例。每次信息交接时，都要问下一部分需要什么、又能如何访问。
+The survey distinguishes information lost in the representation from information that survives but is hard to retrieve. The relative frequency of those failures depends on which cases are sampled.|综述区分了表征中已经丢失的信息与仍然存在却难以提取的信息。两类失败的相对频率会随样本集合变化。
+
+pendulum / simulation / Benchmark prototype / 基准原型 / Mechanics · MPC
+Pendulum twin|摆的数字孪生
+Repair a simple simulator with a small amount of trajectory data.|用少量轨迹数据修正一个简化仿真器。
+A simulated pendulum gradually slips out of phase when friction or command delay is wrong. How much of that drift can a short calibration run explain?|摩擦或指令延迟有偏差时，模拟摆会逐渐失去同步。短时间的校准能解释多少漂移？
+I compared fitting physical parameters, predicting the next state directly and learning a correction to angular acceleration. Long rollouts and model predictive control put different demands on those corrections.|我比较了拟合物理参数、直接预测下一状态、学习角加速度修正项三种方案。长程预测和模型预测控制对修正项提出不同要求。
+A higher-fidelity simulator supplies the reference trajectories. A real pendulum log would be the next step for testing physical transfer.|参考轨迹由更高保真的仿真器提供。检验真实迁移还需要来自实体摆的记录。
+
+basis / learning / Experiment / 实验 / PDEs · Experiment design
+Composing controls|控制的组合
+Can a few experiments with single inputs predict what happens when three act together?|几个单输入实验，能否预测三种控制共同作用的结果？
+Choosing experiments is part of learning. With a limited budget, even the order in which a model sees simple controls can change what it knows about more complex ones.|挑选实验是学习过程的一部分。预算有限时，模型看到哪些简单控制，会影响它对复杂组合的认识。
+I studied partially observed one-dimensional systems governed by nonlinear equations. A design criterion selects six single-control experiments, and a fixed learner predicts previously unseen triples.|我研究部分可观测的一维非线性方程系统。用实验设计准则选出六次单控制实验，再用固定的学习器预测没见过的三控制组合。
+Random selection provides the baseline. Keeping the learner fixed isolates the value of choosing the experiments, with conclusions limited to the systems tested.|随机选取提供对照。固定学习器有助于分离实验选择本身的价值，结论只适用于测试过的系统。
+
+wave / learning / Method sketch / 方法设计 / Approximation · Signals
+Waves and particles|波与粒子
+Give two ways of representing a signal the same budget.|让两种信号表征方式共享同一份预算。
+A sharp local peak and a smooth oscillation need different building blocks. Could a representation choose between localized elements and extended waves as its budget changes?|局部尖峰和平滑振荡需要不同的基本单元。当预算变化时，表征能否在局部单元与延展波形之间选择？
+I framed a one-dimensional test as a discrete choice over representation families. At each budget, the score is the lowest distortion among every feasible choice at or below that cost.|我把一维测试写成表征家族之间的离散选择。每个预算对应的分数，是所有不超过预算的可行方案中的最小失真。
+An exact-cost curve can get worse when a new cost is allowed. The best feasible distortion cannot, because the earlier option remains available. This is a check on the proposed comparison.|恰好用完预算时，失真可能随预算增加而变差。但最优可行失真不会变差，因为旧方案仍可选。这是检查比较方法的一条准则。
+
+realism / graphics / Literature review / 文献研究 / AP Seminar · Rendering
+What feels real?|什么让游戏显得真实？
+Tracing the gap between a more detailed image and a more convincing game.|画面更精细，游戏体验就更真实吗？
+An image can look convincing in a still frame and feel wrong as soon as the player moves. I wanted to know which parts of visual realism survive interaction.|一帧画面可以很逼真，玩家一动却觉得不对。我想了解视觉真实感中哪些部分能在互动后保留下来。
+My AP Seminar research compares claims about visual fidelity, physical behavior and player experience. A related graphics exercise asks how a new camera or light can reveal differences hidden in a single view.|我的 AP Seminar 研究比较视觉保真、物理行为与玩家体验方面的文献。相关图形学练习则探索如何通过改变相机或光线，揭示原视角中隐藏的差异。
+The essay separates what rendering systems can reproduce from what player studies actually measure. Its forward-looking scenarios remain questions for further work.|文章分别梳理渲染系统能复现什么，以及玩家研究实际测量什么。对未来情境的推演仍待后续研究。
+
+belief / studies / Analysis draft / 分析草稿 / World Values Survey
+The modularization of belief|信仰的模块化
+How closely do religious identity, practice and belief travel together?|宗教身份、实践与信念在多大程度上同步变化？
+A person might describe a religious identity without attending services regularly. I asked whether a survey can treat those answers as interchangeable measures.|一个人可能认同某种宗教身份，却很少参加宗教活动。我想知道，问卷是否可以把这两类回答视作可互换的指标。
+I compared eight indicators from Wave 7 of the World Values Survey across 66 societies, using weighted descriptions and factor analysis to examine shared variation.|我使用世界价值观调查第七轮中覆盖 66 个社会的八项指标，通过加权描述和因子分析考察共同变化。
+The indicators share substantial variation while their reported prevalence differs. The draft keeps comparisons between societies separate from claims about an individual’s choices.|这些指标有明显的共同变化，但各自的报告比例不同。草稿把社会间比较与个人选择的解释分开。
+
+physics / studies / Study notes / 研习笔记 / CYPT · Modeling
+Physics field notes|物理问题手记
+From a curious phenomenon to a measurement worth making.|从有趣的现象出发，找到值得做的测量。
+Open-ended physics questions rarely specify what to plot. Before building a setup I want to know which observation could distinguish two plausible explanations.|开放式物理题很少告诉你该画哪张图。在搭装置之前，我想知道哪项观测能区分两种合理的解释。
+For the CYPT 2027 problem set I organized qualitative explanations, useful equations and comparisons between problems. The notes start with controllable variables and the regimes where an approximation might fail.|围绕 CYPT 2027 题目，我整理了定性解释、常用方程和跨题比较。笔记从可控变量与近似可能失效的条件入手。
+These are preparation materials. Proposed measurements are kept separate from observations made in an experiment.|这些是研究准备材料。拟议的测量与实验中实际得到的观测分开记录。
+
+santa / studies / Web project / 网页项目 / HTML · JavaScript
+Secret Santa|匿名礼物交换
+A one-time draw for a classroom gift exchange.|为班级礼物交换设计一次性抽签。
+Everyone needs to learn one name without seeing the whole exchange. The interesting design question was how to handle a link that someone opens more than once.|每个人只需要知道一个名字，不应看到整个交换关系。设计中有趣的问题是，如何处理被同一个人多次打开的链接。
+The first version ran from a single page. A later version routes new draws through a one-time redemption service while keeping the original ticket format readable.|初版在单个网页里运行。后续版本把新抽签交给一次性领取服务处理，同时兼容早期票据格式。
+Opening a page and confirming the draw are separate actions. This portfolio describes the flow without exposing participant names, private links or assignments.|打开页面与确认领取是两个独立步骤。这里仅介绍流程，不展示参与者、个人链接或抽签结果。
+
+annealing / simulation / Simulation project / 仿真项目 / Ising · Max-Cut
+Annealing and Max-Cut|退火与最大割
+Compare two ways to search a graph for a good partition.|比较两种在图上寻找划分方案的搜索方法。
+Split a network in two so that as many edges as possible cross the divide. A decision that looks good for one node can make its neighbors harder to place.|把网络分成两组，让尽可能多的边跨过分界线。对单个节点有利的决定，可能会让相邻节点更难安排。
+I express Max-Cut as an Ising model and explore classical simulated annealing alongside a path-integral Monte Carlo simulation of quantum annealing.|我把最大割写成伊辛模型，比较经典模拟退火与通过路径积分蒙特卡洛实现的量子退火仿真。
+Both approaches run on classical hardware. I am interested in how the search changes with the energy landscape and the allotted computation.|两种方法都运行在经典硬件上。我关心的是能量景观与计算预算如何影响搜索过程。
+
+perception / sound / Concept / 概念设计 / Psychoacoustics · Listening
+Perceptual Audio|感知音频
+What would a volume control do if it accounted for the room around you?|如果音量控制能考虑你周围的环境，它会怎样工作？
+The same recording at the same volume feels different in a quiet room and on a busy street. Background sounds can hide a detail without covering the whole recording.|同一段录音用相同音量播放，在安静房间和热闹街道上听起来并不一样。背景声可能只掩盖某个细节。
+I outlined a listening comparison in which the recording stays fixed while the surrounding noise changes. The question is which changes in playback make particular details easier to pick out.|我设计了一项聆听比较，保持录音不变，改变周围的噪声，观察怎样调整播放设置才能让某个细节更容易被分辨。
+This is an early design for a listening test. I have no listener results or validated playback system to report yet.|这还是早期的听评设计，尚无听众实验结果，也没有经过验证的播放系统。
+
+dependence / learning / Study design / 研究设计 / Generalization · Evaluation
+Dataset dependence|数据集依赖
+How much of a model’s success depends on where its examples came from?|模型的表现有多大程度取决于样本来自哪里？
+A classifier can learn a label by recognizing the setting in which a picture was taken. The clue may disappear as soon as another collection supplies the images.|分类器可能通过拍摄环境判断标签。一旦换用另一批图像，这条线索就可能消失。
+I outlined a comparison between tests inside one collection and tests across collections. A controlled change to a suspected shortcut helps separate reliance on that clue from a general change in task difficulty.|我设计了数据集内部与跨数据集的测试对照。有控制地改变可疑的捷径线索，有助于分辨模型依赖这条线索的程度，以及任务难度本身的变化。
+A transfer gap is a starting observation. Explaining the cause requires checking the labels, the sampling process and the effect of the intervention.|迁移时的性能差距是一个起点。解释原因还需要检查标签、采样过程和干预带来的影响。
+
+cycles / learning / Thought experiment / 思想实验 / World models · State
+After the loop|回到原点以后
+Can two identical frames hide different futures?|两帧相同的画面，能否隐藏不同的未来？
+Imagine returning to the same room in a game. Everything looks familiar, but an object that worked on the first visit may have lost its function.|设想你在游戏里回到同一个房间。眼前的一切都很熟悉，但第一次能用的物品可能已经失效。
+I tested a small deterministic example with two available actions. Waiting produced the same outcome before and after a loop. Trying to use the object revealed the persistent change.|我用一个只有两个动作的确定性小例子做检查。绕行前后，等待得到相同的结果，尝试使用物品才暴露了持久变化。
+The example shows why a check that only replays familiar actions can miss a state change. How often that matters in learned models is still an empirical question.|这个例子说明，只回放熟悉动作的检查可能漏掉状态变化。在学习得到的模型中，这类问题有多常见仍需实验。
+
+maps / studies / Feasibility study / 可行性研究 / CS2 · Spatial analysis
+Map geometry and balance|地图结构与平衡
+Can a map’s geometry help explain which side has an advantage?|地图的几何结构能帮助解释攻守优势吗？
+Two teams can cover the same distance while facing very different sightlines. I was interested in whether those differences could be studied with match replays.|两队可能跑过相同的距离，却面对完全不同的视线条件。我想知道能否借助比赛回放研究这些差异。
+I checked replay access and dataset metadata, then considered which spatial measurements could be paired with round outcomes. Map versions and player strength need to be tracked alongside geometry.|我检查了回放获取方式和数据集元信息，并梳理哪些空间测量可以与回合结果配对。地图版本和玩家水平需要与几何结构一起记录。
+This was a feasibility check. It established what a larger study would need without assigning a balance score to any map.|这一步只评估了研究可行性，明确进一步分析需要哪些资料，尚未给任何地图打出平衡性分数。

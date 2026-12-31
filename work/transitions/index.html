@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which transitions help? — Elton Liu</title>
+  <meta name="description" content="Choosing training examples for a simulated robot arm.">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="canonical" href="https://evret12.github.io/work/transitions/">
+  <link rel="alternate" hreflang="zh-CN" href="https://evret12.github.io/zh/work/transitions/">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+
+
+</head>
+<body class="detail" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell">
+    <a class="brand" href="/" aria-label="evret12 · Elton Liu, home"><img src="/assets/mark.svg" width="34" height="32" alt="">evret12</a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/about/">About</a>
+      <a href="/cv.html">CV <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="lang" href="/zh/work/transitions/" hreflang="zh-CN" lang="zh-CN"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 12h18"/></svg>中文</a>
+    </nav>
+  </header>
+  <main id="main" class="shell">
+    <a class="inline back" href="/#work"><svg class="icon left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>All work</a>
+    <article>
+      <div class="project-head">
+        <div>
+          <p class="kicker">ML · Simulation study</p>
+          <h1>Which transitions help?</h1>
+          <p class="intro">Choosing training examples for a simulated robot arm.</p>
+          <div class="tech">Dynamics · Control</div>
+        </div>
+        <figure><div class="art transitions" style="--transition:cover-transitions"><img alt="" width="1152" height="720" loading="eager" src="/assets/covers/transitions.webp"></div><figcaption>Project illustration</figcaption></figure>
+      </div>
+      <div class="story"><section><h2>The question</h2><p>A robot can reach a joint limit on one axis while the other joints still move freely. Should a learning system throw away the entire observation?</p></section><section><h2>Approach</h2><p>I explored this question with a seven-joint Pusher task. Instead of requiring all joints to pass one filter, the model can use the parts of each movement that are informative for particular joints.</p></section><section><h2>What I learned</h2><p>Controller error gives a second view of data quality beyond next-step prediction. The study is confined to simulated control and joint limits.</p></section></div>
+    </article>
+    <a class="next" href="/work/reuse/">
+      <span>Next project</span>
+      <strong>Representation reuse <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong>
+    </a></main>
+  <footer class="shell" id="contact">
+    <div class="foot">
+      <div><h2>Get in touch</h2>
+        <a href="mailto:eltonlds@163.com">eltonlds@163.com</a>
+        <a href="mailto:eltonliu0616@gmail.com">eltonliu0616@gmail.com</a>
+      </div>
+      <div class="social">
+        <a href="https://github.com/evret12">GitHub <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://www.instagram.com/evret12/">Instagram <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <span>Discord · evret12</span>
+      </div>
+    </div>
+    <div class="end"><span>© 2026 Elton Liu</span><a href="#top">Back to top<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </footer>
+</body>
+</html>

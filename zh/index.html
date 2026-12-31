@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elton Liu — 研究与作品</title>
+  <meta name="description" content="我开发声音与三维图形工具，研究模型如何学习和做决策。">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="canonical" href="https://evret12.github.io/zh/">
+  <link rel="alternate" hreflang="en" href="https://evret12.github.io/">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+  <script defer src="/assets/sculpture.js"></script>
+
+</head>
+<body class="home" id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="shell">
+    <a class="brand" href="/zh/" aria-label="evret12 · Elton Liu 首页"><img src="/assets/mark.svg" width="34" height="32" alt="">evret12</a>
+    <nav aria-label="主导航">
+      <a href="/zh/#work">项目</a>
+      <a href="/zh/about/">关于</a>
+      <a href="/zh/cv.html">CV <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="lang" href="/" hreflang="en" lang="en"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 12h18"/></svg>EN</a>
+    </nav>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="name">
+      <div class="bio">
+        <p class="kicker">学生研究者与开发者</p>
+        <h1 id="name">Elton Liu<span>.</span></h1>
+        <p class="intro">我开发声音与三维图形工具，研究模型如何学习和做决策。</p><div class="actions">
+      <a class="solid" href="mailto:eltonlds@163.com"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>发邮件</a>
+      <a class="github" href="https://github.com/evret12"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 1a11 11 0 0 0-3.5 21.4c.55.1.75-.23.75-.53v-2c-3.05.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-.99-.68.08-.67.08-.67 1.1.07 1.68 1.12 1.68 1.12.98 1.68 2.57 1.2 3.2.92.1-.7.39-1.2.7-1.48-2.43-.28-4.98-1.2-4.98-5.42 0-1.2.42-2.19 1.13-2.96-.12-.27-.5-1.4.1-2.92 0 0 .91-.3 3.02 1.13a10.3 10.3 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.52.22 2.65.1 2.92.7.77 1.13 1.76 1.13 2.96 0 4.22-2.56 5.14-5 5.42.4.34.76 1 .76 2.05v3c0 .3.2.63.76.53A11 11 0 0 0 12 1"/></svg>GitHub <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+      </div>
+      <div class="sculpture">
+        <img id="still" loading="lazy" src="/assets/knot.webp" width="1480" height="968" alt="蓝色三叶结点云">
+        <canvas id="cloud" width="1480" height="968" role="img" tabindex="0" hidden
+          aria-label="点云雕塑，可拖动或用方向键旋转。"></canvas>
+        <div class="figure-tools">
+          <span class="hint">拖动旋转</span>
+          <button type="button" id="reshape" hidden>
+            <span class="a11y">切换点云形态</span>
+            <span aria-live="polite" id="shape">01</span> / 03 <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c1 0 2-.6 3-2m6-6c1-1.2 2-2 3-2h3m-4-4 4 4-4 4"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <div id="research"></div><div id="projects"></div>
+    <section id="work" aria-labelledby="work-title">
+      <div class="bar">
+        <h2 id="work-title">项目<sup id="count" aria-live="polite">26</sup></h2>
+        <div class="filters" hidden><button type="button" aria-pressed="true" data-filter="all">全部</button><button type="button" aria-pressed="false" data-filter="sound">声音</button><button type="button" aria-pressed="false" data-filter="graphics">图形</button><button type="button" aria-pressed="false" data-filter="learning">机器学习</button><button type="button" aria-pressed="false" data-filter="simulation">仿真</button><button type="button" aria-pressed="false" data-filter="studies">其他</button></div>
+        <div class="views" hidden>
+          <button type="button" aria-expanded="false" id="search-button" aria-controls="find" aria-label="搜索项目"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+          <button type="button" aria-pressed="true" data-mode="grid" aria-label="网格视图"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg></button>
+          <button type="button" aria-pressed="false" data-mode="list" aria-label="列表视图"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+        </div>
+      </div>
+      <div id="find" hidden><input type="search" autocomplete="off" aria-label="搜索标题、简介和工具" placeholder="搜索标题、简介和工具…"></div>
+      <p id="empty" hidden>没有匹配项目，请更换关键词或选择全部。</p>
+      <div id="gallery"><a class="card" href="/zh/work/humloom/" data-category="sound" data-tags="JUCE · C++ · MIDI">
+      <div class="art humloom" style="--transition:cover-humloom"><img alt="" width="1152" height="720" loading="eager" src="/assets/covers/humloom.webp"></div>
+      <div class="caption">
+        <h3>Humloom<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>把哼唱和口技变成能继续编辑的 MIDI。</p>
+      </div>
+      <span class="status">软件原型</span>
+    </a>
+<a class="card" href="/zh/work/cobbl/" data-category="sound" data-tags="Web Audio · Shanghai">
+      <div class="art cobbl" style="--transition:cover-cobbl"><img alt="" width="1152" height="720" loading="eager" src="/assets/cobbl.png"></div>
+      <div class="caption">
+        <h3>Cobbl 上海声音地图<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>从武康路到外滩，沿着声音逛上海。</p>
+      </div>
+      <span class="status">在线应用</span>
+    </a>
+<a class="card" href="/zh/work/splats/" data-category="graphics" data-tags="CUDA · 3DGS · CLIP">
+      <div class="art splats" style="--transition:cover-splats"><img alt="" width="1152" height="720" loading="eager" src="/assets/covers/splats.webp"></div>
+      <div class="caption">
+        <h3>PrioriFastLGS<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>用文字搜索三维场景，再换一个视角检查结果。</p>
+      </div>
+      <span class="status">实验</span>
+    </a>
+<a class="card" href="/zh/work/airflow/" data-category="simulation" data-tags="CFD · Python · Thermal comfort">
+      <div class="art airflow" style="--transition:cover-airflow"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/airflow.webp"></div>
+      <div class="caption">
+        <h3>露台风场<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>哪些风扇布局值得再做一次高成本仿真？</p>
+      </div>
+      <span class="status">论文草稿</span>
+    </a>
+<a class="card" href="/zh/work/scoring/" data-category="learning" data-tags="World models · Planning">
+      <div class="art scoring" style="--transition:cover-scoring"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/scoring.webp"></div>
+      <div class="caption">
+        <h3>何时评分<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>把评分时刻挪动几帧，同一个动作的排名就可能改变。</p>
+      </div>
+      <span class="status">研究草稿</span>
+    </a>
+<a class="card" href="/zh/work/pomoflow/" data-category="sound" data-tags="PPG · BLE · Audio">
+      <div class="art pomoflow" style="--transition:cover-pomoflow"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/pomoflow.webp"></div>
+      <div class="caption">
+        <h3>PomoFlow<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>让专注计时器里的背景声跟随传感器输入变化。</p>
+      </div>
+      <span class="status">团队原型</span>
+    </a>
+<a class="card" href="/zh/work/litho/" data-category="graphics" data-tags="Computer vision · Voxels">
+      <div class="art litho" style="--transition:cover-litho"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/litho.webp"></div>
+      <div class="caption">
+        <h3>LithoAI 砚台识别<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>从单张照片辨认中国砚台，并估计它的三维形体。</p>
+      </div>
+      <span class="status">团队原型</span>
+    </a>
+<a class="card" href="/zh/work/listeners/" data-category="sound" data-tags="ARAUSv2 · CLAP">
+      <div class="art listeners" style="--transition:cover-listeners"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/listeners.webp"></div>
+      <div class="caption">
+        <h3>换一组听众<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>换一组听众，还会选出同一种声音吗？</p>
+      </div>
+      <span class="status">研究草稿</span>
+    </a>
+<a class="card" href="/zh/work/probes/" data-category="learning" data-tags="Identification · Mechanics">
+      <div class="art probes" style="--transition:cover-probes"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/probes.webp"></div>
+      <div class="caption">
+        <h3>可达性与预测<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>短程的局部测量能告诉我们远处的什么信息？</p>
+      </div>
+      <span class="status">理论研究</span>
+    </a>
+<a class="card" href="/zh/work/stage/" data-category="sound" data-tags="Survey design · Listening">
+      <div class="art stage" style="--transition:cover-stage"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/stage.webp"></div>
+      <div class="caption">
+        <h3>上台之前<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>为上台前的几分钟设计一项聆听研究。</p>
+      </div>
+      <span class="status">团队研究</span>
+    </a>
+<a class="card" href="/zh/work/loops/" data-category="sound" data-tags="Audio synthesis · Listening">
+      <div class="art loops" style="--transition:cover-loops"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/loops.webp"></div>
+      <div class="caption">
+        <h3>有限录音池<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>一小组录音能让人听多久才觉得重复？</p>
+      </div>
+      <span class="status">听评设计</span>
+    </a>
+<a class="card" href="/zh/work/flight/" data-category="simulation" data-tags="AirSim · PX4">
+      <div class="art flight" style="--transition:cover-flight"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/flight.webp"></div>
+      <div class="caption">
+        <h3>阵风中的飞行<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>在变化的风场里追踪一条八字轨迹。</p>
+      </div>
+      <span class="status">复现实验</span>
+    </a>
+<a class="card" href="/zh/work/transitions/" data-category="learning" data-tags="Dynamics · Control">
+      <div class="art transitions" style="--transition:cover-transitions"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/transitions.webp"></div>
+      <div class="caption">
+        <h3>哪些转移有用？<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>为仿真机械臂挑选训练样本。</p>
+      </div>
+      <span class="status">仿真研究</span>
+    </a>
+<a class="card" href="/zh/work/reuse/" data-category="learning" data-tags="Robotics · Graphics · Systems">
+      <div class="art reuse" style="--transition:cover-reuse"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/reuse.webp"></div>
+      <div class="caption">
+        <h3>表征复用<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>机器人认出了杯柄，为什么仍可能抓不住？</p>
+      </div>
+      <span class="status">综述草稿</span>
+    </a>
+<a class="card" href="/zh/work/pendulum/" data-category="simulation" data-tags="Mechanics · MPC">
+      <div class="art pendulum" style="--transition:cover-pendulum"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/pendulum.webp"></div>
+      <div class="caption">
+        <h3>摆的数字孪生<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>用少量轨迹数据修正一个简化仿真器。</p>
+      </div>
+      <span class="status">基准原型</span>
+    </a>
+<a class="card" href="/zh/work/basis/" data-category="learning" data-tags="PDEs · Experiment design">
+      <div class="art basis" style="--transition:cover-basis"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/basis.webp"></div>
+      <div class="caption">
+        <h3>控制的组合<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>几个单输入实验，能否预测三种控制共同作用的结果？</p>
+      </div>
+      <span class="status">实验</span>
+    </a>
+<a class="card" href="/zh/work/wave/" data-category="learning" data-tags="Approximation · Signals">
+      <div class="art wave" style="--transition:cover-wave"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/wave.webp"></div>
+      <div class="caption">
+        <h3>波与粒子<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>让两种信号表征方式共享同一份预算。</p>
+      </div>
+      <span class="status">方法设计</span>
+    </a>
+<a class="card" href="/zh/work/realism/" data-category="graphics" data-tags="AP Seminar · Rendering">
+      <div class="art realism" style="--transition:cover-realism"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/realism.webp"></div>
+      <div class="caption">
+        <h3>什么让游戏显得真实？<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>画面更精细，游戏体验就更真实吗？</p>
+      </div>
+      <span class="status">文献研究</span>
+    </a>
+<a class="card" href="/zh/work/belief/" data-category="studies" data-tags="World Values Survey">
+      <div class="art belief" style="--transition:cover-belief"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/belief.webp"></div>
+      <div class="caption">
+        <h3>信仰的模块化<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>宗教身份、实践与信念在多大程度上同步变化？</p>
+      </div>
+      <span class="status">分析草稿</span>
+    </a>
+<a class="card" href="/zh/work/physics/" data-category="studies" data-tags="CYPT · Modeling">
+      <div class="art physics" style="--transition:cover-physics"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/physics.webp"></div>
+      <div class="caption">
+        <h3>物理问题手记<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>从有趣的现象出发，找到值得做的测量。</p>
+      </div>
+      <span class="status">研习笔记</span>
+    </a>
+<a class="card" href="/zh/work/santa/" data-category="studies" data-tags="HTML · JavaScript">
+      <div class="art santa" style="--transition:cover-santa"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/santa.webp"></div>
+      <div class="caption">
+        <h3>匿名礼物交换<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>为班级礼物交换设计一次性抽签。</p>
+      </div>
+      <span class="status">网页项目</span>
+    </a>
+<a class="card" href="/zh/work/annealing/" data-category="simulation" data-tags="Ising · Max-Cut">
+      <div class="art annealing" style="--transition:cover-annealing"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/annealing.webp"></div>
+      <div class="caption">
+        <h3>退火与最大割<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>比较两种在图上寻找划分方案的搜索方法。</p>
+      </div>
+      <span class="status">仿真项目</span>
+    </a>
+<a class="card" href="/zh/work/perception/" data-category="sound" data-tags="Psychoacoustics · Listening">
+      <div class="art perception" style="--transition:cover-perception"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/perception.webp"></div>
+      <div class="caption">
+        <h3>感知音频<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>如果音量控制能考虑你周围的环境，它会怎样工作？</p>
+      </div>
+      <span class="status">概念设计</span>
+    </a>
+<a class="card" href="/zh/work/dependence/" data-category="learning" data-tags="Generalization · Evaluation">
+      <div class="art dependence" style="--transition:cover-dependence"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/dependence.webp"></div>
+      <div class="caption">
+        <h3>数据集依赖<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>模型的表现有多大程度取决于样本来自哪里？</p>
+      </div>
+      <span class="status">研究设计</span>
+    </a>
+<a class="card" href="/zh/work/cycles/" data-category="learning" data-tags="World models · State">
+      <div class="art cycles" style="--transition:cover-cycles"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/cycles.webp"></div>
+      <div class="caption">
+        <h3>回到原点以后<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>两帧相同的画面，能否隐藏不同的未来？</p>
+      </div>
+      <span class="status">思想实验</span>
+    </a>
+<a class="card" href="/zh/work/maps/" data-category="studies" data-tags="CS2 · Spatial analysis">
+      <div class="art maps" style="--transition:cover-maps"><img alt="" width="1152" height="720" loading="lazy" src="/assets/covers/maps.webp"></div>
+      <div class="caption">
+        <h3>地图结构与平衡<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+        <p>地图的几何结构能帮助解释攻守优势吗？</p>
+      </div>
+      <span class="status">可行性研究</span>
+    </a></div>
+    </section>
+    <section class="more" id="experience">
+      <h2>关于我</h2>
+      <p>我是一名高中生，弹键盘和吉他。我的许多项目都源于听音乐、排练或做仿真时留意到的一个小问题。</p>
+      <a class="inline" href="/zh/about/">更多经历 <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </section></main>
+  <footer class="shell" id="contact">
+    <div class="foot">
+      <div><h2>联系我</h2>
+        <a href="mailto:eltonlds@163.com">eltonlds@163.com</a>
+        <a href="mailto:eltonliu0616@gmail.com">eltonliu0616@gmail.com</a>
+      </div>
+      <div class="social">
+        <a href="https://github.com/evret12">GitHub <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://www.instagram.com/evret12/">Instagram <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <span>Discord · evret12</span>
+      </div>
+    </div>
+    <div class="end"><span>© 2026 Elton Liu</span><a href="#top">回到顶部<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </footer>
+</body>
+</html>
