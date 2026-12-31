@@ -2,10 +2,10 @@
 from pathlib import Path
 from html import escape
 
+from catalog import CATEGORIES, read_catalog
+
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://evret12.github.io'
-CATEGORIES = dict(sound='Sound|声音', graphics='Graphics|图形', learning='ML|机器学习',
-                  simulation='Simulation|仿真', studies='Other|其他')
 EXHIBITS = {
     'humloom': ('Quantization|量化强度','Move each onset toward its nearest grid line. The hollow marks keep the original timing.|拖动滑块，让每个起音逐渐靠近网格线。空心标记保留原始时刻。', 100, 40),
     'splats': ('Viewing angle|观察角度','Rotate a synthetic bowl of points. Watch which parts of the rim move in front of the food.|旋转点云构成的碗，观察碗沿如何遮挡碗内的物体。', 360, 20),
@@ -27,39 +27,40 @@ ICONS = {
 def icon(name, cls=''):
     return f'<svg class="icon {cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
 
-def trans(pair):
-    parts = pair.split('|')
-    return escape(parts[zh] if len(parts) == 2 else pair)
+class Edition:
+    """Keep language and project lookup local to a single rendering pass."""
 
-def read_projects():
-    items = []
-    for name in ('projects', 'studies'):
-        raw = (ROOT/'source'/f'{name}.txt').read_text('utf-8')
-        for block in raw.strip().split('\n\n'):
-            meta, *lines = block.splitlines()
-            slug, cat, en_status, zh_status, stack = meta.split(' / ')
-            assert cat in CATEGORIES and len(lines)==5 and all(s.count('|') == 1 for s in lines), slug
-            title, short, question, method, limits = map(trans, lines)
-            items.append(dict(slug=slug, cat=cat, category=trans(CATEGORIES[cat]), stack=escape(stack),
-                              status=escape(zh_status if zh else en_status), title=title, short=short,
-                              question=question, method=method, limits=limits, href=f'{base}/work/{slug}/'))
-    assert len({p['slug'] for p in items}) == len(items)
-    return items
+    def __init__(self, catalog, zh):
+        self.zh = zh
+        self.base = '/zh' if zh else ''
+        self.projects = [project.localized(zh) for project in catalog]
+        self.items = {p['slug']: p for p in self.projects}
 
-def contact_links():
+    def trans(self, pair):
+        return escape(pair.split('|')[self.zh])
+
+
+def contact_links(trans):
     return f"""<div class="actions">
       <a class="solid" href="mailto:eltonlds@163.com">{icon('mail')}{trans('Email me|发邮件')}</a>
       <a class="github" href="https://github.com/evret12">{icon('git')}GitHub {icon('out')}</a>
     </div>"""
 
-def page(path,title,desc,body,kind):
+def write_if_changed(target, text):
+    if target.is_file() and target.read_text(encoding='utf-8') == text:
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding='utf-8', newline='\n')
+
+
+def page(edition, path, title, desc, body, kind):
+    zh, base, trans = edition.zh, edition.base, edition.trans
     altpath=('' if zh else '/zh')+path
     locale='zh-CN' if zh else 'en'
     altlang='en' if zh else 'zh-CN'
     head=title+' — Elton Liu' if kind!='home' else title
     pattern=path+'index.html' if path.endswith('/') else path
     target=ROOT/(base+pattern).lstrip('/')
-    target.parent.mkdir(parents=True,exist_ok=True)
     here=lambda k: ' aria-current="page"' if k==kind else ''
     html = f"""<!doctype html>
 <html lang="{locale}">
@@ -107,26 +108,27 @@ def page(path,title,desc,body,kind):
 </body>
 </html>
 """
-    target.write_text('\n'.join(line.rstrip() for line in html.splitlines())+'\n', encoding='utf8')
+    write_if_changed(target, '\n'.join(line.rstrip() for line in html.splitlines()) + '\n')
 
 def art(p, eager=False):
     slug=p['slug']
-    src='/assets/cobbl.png' if slug=='cobbl' else f'/assets/covers/{slug}.webp'
-    assert (ROOT/src[1:]).is_file()
+    src=p['cover']
     loading='eager' if eager else 'lazy'
     return f'<div class="art {slug}" style="--transition:cover-{slug}"><img alt="" width="1152" height="720" loading="{loading}" src="{src}"></div>'
 
 def card(p,i):
-    return f"""<a class="card" href="{p['href']}" data-category="{p['cat']}" data-tags="{p['stack']}">
+    return f"""<a class="card" id="project-{p['slug']}" href="{p['href']}" data-category="{p['cat']}" data-alternate="{p['alternate']}">
       {art(p,i<3)}
       <div class="caption">
         <h3>{p['title']}{icon('out')}</h3>
         <p>{p['short']}</p>
+        <span class="tools" hidden>{p['stack']}</span>
       </div>
       <span class="status">{p['status']}</span>
     </a>"""
 
-def home():
+def home(edition):
+    trans, base, projects = edition.trans, edition.base, edition.projects
     desc=trans('I build tools for sound and 3D graphics, and study how models learn and make decisions.|我开发声音与三维图形工具，研究模型如何学习和做决策。')
     filters=''.join(f'<button type="button" aria-pressed="{str(k=="all").lower()}" data-filter="{k}">{trans(t)}</button>' for k,t in {'all':'All|全部',**CATEGORIES}.items())
     cards='\n'.join(card(p,i) for i,p in enumerate(projects))
@@ -135,7 +137,7 @@ def home():
       <div class="bio">
         <p class="kicker">{trans('Student researcher & developer|学生研究者与开发者')}</p>
         <h1 id="name">Elton Liu<span>.</span></h1>
-        <p class="intro">{desc}</p>{contact_links()}
+        <p class="intro">{desc}</p>{contact_links(trans)}
       </div>
       <div class="sculpture">
         <img id="still" loading="lazy" src="/assets/knot.webp" width="1480" height="968" alt="{trans('Blue point cloud in a trefoil knot|蓝色三叶结点云')}">
@@ -162,7 +164,7 @@ def home():
         </div>
       </div>
       <div id="find" hidden><input type="search" autocomplete="off" aria-label="{trans('Search titles, descriptions and tools|搜索标题、简介和工具')}" placeholder="{trans('Search titles, descriptions and tools…|搜索标题、简介和工具…')}"></div>
-      <p id="empty" hidden>{trans('No matching projects. Try a different term or select All.|没有匹配项目，请更换关键词或选择全部。')}</p>
+      <p id="empty" hidden>{trans('No matching projects.|没有匹配的项目。')} <button type="button" id="reset">{trans('Clear search and filters|清除搜索和筛选')}</button></p>
       <div id="gallery">{cards}</div>
     </section>
     <section class="more" id="experience">
@@ -170,9 +172,9 @@ def home():
       <p>{trans('I’m a high school student who plays keys and guitar. A lot of my projects start with something I notice while listening, playing or building a simulation.|我是一名高中生，弹键盘和吉他。我的许多项目都源于听音乐、排练或做仿真时留意到的一个小问题。')}</p>
       <a class="inline" href="{base}/about/">{trans('Read more|更多经历')} {icon('arrow')}</a>
     </section>"""
-    page('/',trans('Elton Liu — Research & Projects|Elton Liu — 研究与作品'),desc,body,'home')
+    page(edition, '/',trans('Elton Liu — Research & Projects|Elton Liu — 研究与作品'),desc,body,'home')
 
-def exhibit(slug):
+def exhibit(slug, trans):
     if slug not in EXHIBITS:
         return ''
     label, help_text, maximum, start = EXHIBITS[slug]
@@ -189,14 +191,14 @@ def exhibit(slug):
         </div>
       </section>"""
 
-def detail(p,i):
+def detail(edition, p, i):
+    tr, base, projects = edition.trans, edition.base, edition.projects
     next_item=projects[(i+1)%len(projects)]
-    tr=trans
     link=''
     if p['slug']=='cobbl':
         link=f'<a class="solid" href="/cobbl-shanghai/">{tr("Explore the map|打开声音地图")}{icon("out")}</a>'
     sections=''.join(f'<section><h2>{tr(t)}</h2><p>{p[k]}</p></section>' +
-                     (exhibit(p['slug']) if k=='method' else '') for k,t in
+                     (exhibit(p['slug'], tr) if k=='method' else '') for k,t in
                      [('question','The question|研究问题'),('method','Approach|做法'),('limits','What I learned|观察与局限')])
     visual_label=tr('Project illustration|项目示意图') if not link else tr('Map preview|地图预览')
     body=f"""
@@ -217,9 +219,10 @@ def detail(p,i):
       <span>{tr('Next project|下一个项目')}</span>
       <strong>{next_item['title']} {icon('arrow')}</strong>
     </a>"""
-    page('/work/'+p['slug']+'/',p['title'],p['short'],body,'detail')
+    page(edition, '/work/'+p['slug']+'/',p['title'],p['short'],body,'detail')
 
-def about():
+def about(edition):
+    trans, base, items = edition.trans, edition.base, edition.items
     sections=[
         ('Sound|声音','When I play with a band, a phrase can disappear while I’m trying to enter it into a piano roll. That’s how Humloom started. In Cobbl I’m interested in another kind of memory, the way a familiar sound can bring back a street.|排练时，等我把旋律输入钢琴卷帘，有时已经忘了后半句。这就是我开始做 Humloom 的原因。在 Cobbl 里，我关心的是另一种记忆，熟悉的声音如何让人想起一条街。',['humloom','cobbl','listeners']),
         ('Models|模型','I like tests where one small change makes a familiar problem harder. Move the camera, change the scoring frame or keep one combination of inputs out of training. Each test tells me something different about what the model has learned.|我喜欢只改一个条件就能让熟悉的问题变难的测试。挪动相机，改变评分的帧，或者把某种输入组合留到测试时才出现。不同的变化让我从不同角度理解模型学到了什么。',['splats','scoring','basis']),
@@ -228,7 +231,7 @@ def about():
         return ''.join(f'<a class="inline" href="{items[k]["href"]}">{items[k]["title"]} {icon("out")}</a>' for k in slugs)
     rows=''.join(f'<section><h2>{trans(title)}</h2><div><p>{trans(copy)}</p><div class="related">{links(slugs)}</div></div></section>' for title,copy,slugs in sections)
     intro=trans('I’m Elton Liu, a high school student, researcher and musician. I work with audio, computer graphics and simulation.|我是 Elton Liu，一名喜欢做研究和玩音乐的高中生。我的项目涉及声音、计算机图形和仿真。')
-    page('/about/',trans('About|关于我'),intro,f"""
+    page(edition, '/about/',trans('About|关于我'),intro,f"""
     <div class="about-head">
       <p class="kicker">{trans('About me|关于我')}</p>
       <h1>{intro}</h1>
@@ -236,13 +239,14 @@ def about():
     </div>
     <div class="story">{rows}</div>""",'about')
 
-def cv():
+def cv(edition):
+    trans, items = edition.trans, edition.items
     intro=trans('High school student researcher and developer|高中生研究者与开发者')
     rows=''
     for slug in ['humloom','cobbl','splats','scoring','airflow','reuse']:
         p=items[slug]
         rows+=f'<article><h3><a href="{p["href"]}">{p["title"]} {icon("out")}</a> <small>{p["status"]}</small></h3><p>{p["method"]}</p></article>'
-    page('/cv.html',trans('Curriculum vitae|个人简历'),intro,f"""
+    page(edition, '/cv.html',trans('Curriculum vitae|个人简历'),intro,f"""
     <div class="cvtop"><p class="kicker">{trans('Curriculum vitae|个人简历')}</p>
     <button class="solid" id="print" hidden>{trans('Print / Save PDF|打印或保存 PDF')}</button></div>
     <h1>Elton Liu</h1><p class="role">{intro}</p>
@@ -254,18 +258,26 @@ def cv():
     <p>{trans('Python, C++, JUCE, CUDA, 3D Gaussian Splatting, physical simulation, experimental design, baseline comparisons and sensitivity analysis.|Python、C++、JUCE、CUDA、三维高斯泼溅、物理仿真、实验设计、基线比较与敏感性分析。')}</p></section>
     <div class="cvnote">evret12.github.io · {trans('December 2026 · Research in progress|2026 年 12 月 · 研究进行中')}</div>""",'cv')
 
-for zh in (False,True):
-    base='/zh' if zh else ''
-    projects=read_projects()
-    items={p['slug']:p for p in projects}
-    home()
-    about()
-    cv()
-    for i,p in enumerate(projects):
-        detail(p,i)
-    page('/404.html',trans('Page not found|未找到页面'),'404',f'<section class="about-head"><p class="kicker">404</p><h1>{trans("Page not found|未找到页面")}</h1><a class="solid" href="{base}/">{trans("Back home|返回首页")}</a></section>','error')
+def build():
+    catalog = read_catalog(ROOT)
+    urls = []
+    for zh in (False, True):
+        edition = Edition(catalog, zh)
+        home(edition)
+        about(edition)
+        cv(edition)
+        for i, project in enumerate(edition.projects):
+            detail(edition, project, i)
+        trans, base = edition.trans, edition.base
+        page(edition, '/404.html', trans('Page not found|未找到页面'), '404',
+             f'<section class="about-head"><p class="kicker">404</p><h1>{trans("Page not found|未找到页面")}</h1><a class="solid" href="{base}/">{trans("Back home|返回首页")}</a></section>', 'error')
+        routes = [base + path for path in ('/', '/about/', '/cv.html')]
+        routes.extend(p['href'] for p in edition.projects)
+        urls.extend(f'  <url><loc>{ORIGIN}{route}</loc></url>' for route in routes)
 
-routes = ['/', '/about/', '/cv.html'] + [f'/work/{p["slug"]}/' for p in projects]
-urls = [f'  <url><loc>{ORIGIN}{prefix}{route}</loc></url>' for prefix in ('','/zh') for route in routes]
-(ROOT/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/1.0">\n' +
-                                '\n'.join(urls) + '\n</urlset>\n',encoding='utf8')
+    sitemap = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/1.0">\n' + '\n'.join(urls) + '\n</urlset>\n'
+    write_if_changed(ROOT / 'sitemap.xml', sitemap)
+
+
+if __name__ == '__main__':
+    build()

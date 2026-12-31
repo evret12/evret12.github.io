@@ -15,3 +15,9 @@ Run `python source/build.py` from the repository root with Python 3.10 or newer.
 ## Checks
 
 Check both home pages, filters, search, list view, language switching, project links, the five sliders, the live map link and one-page CV printing in both languages. Check that the text and links still work without JavaScript. Verify the working tree after rebuilding to catch unintended generated changes.
+
+## Project index
+
+The catalog reader validates the two files together before generation. Use lowercase letters, numbers and single internal hyphens for slugs. Errors include the filename and entry number. The builder skips writes when text is unchanged. Run `python -B -m unittest discover -s source` to check the catalog and generated links.
+
+Both editions search English and Chinese titles, summaries, status and tools. The parameters `topic`, `view` and `q` retain the current selection. Try `/zh/?topic=sound&view=list&q=JUCE#work`, open Humloom, switch language, then use the back link. It should return to the same card with one visible result. Escape closes search while preserving the category. Clearing an empty result restores all projects in the current view.
