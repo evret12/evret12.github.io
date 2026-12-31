@@ -75,19 +75,19 @@
     return value+'°';
   }
   function airflow(value) {
-    const misses = value ? [1,2,5,11,17] : [3,14];
-    const dir = value ? [0,1] : [1,0];
-    for(let i=0;i<3;i++) {
-      const x=60+i*35*dir[1], y=85+i*35*dir[0];
-      const a=x+68*dir[0], b=y+68*dir[1];
-      line(x,y,a,b,blue,4);
-      for(let side of [-1,1]) line(a,b,a-13*dir[0]+side*10*dir[1],b-13*dir[1]+side*10*dir[0],blue,4);
+    // Layout D, 7.5 m domain. Dots count seats, without implying their positions.
+    const count = value ? 8 : 18;
+    const direction = value ? (zh?'沿栏杆':'Along') : (zh?'垂直栏杆':'Across');
+    ctx.font = '26px sans-serif';
+    for (const [row, label, n] of [[0, zh?'校准模型':'Model',16], [1,'CFD',count]]) {
+      const y = 74 + 111*row;
+      ctx.fillStyle = ivory;
+      ctx.fillText(label, 28, y+9);
+      for (let i=0;i<18;i++) point(167+i*26,y,9,i<n?blue:orange,i>=n);
+      ctx.fillText(n,648,y+9);
     }
-    for(let i=0;i<18;i++) {
-      const miss=misses.includes(i);
-      point(208+86*(i%6),58+72*Math.floor(i/6),23,miss?orange:'#80efcc',miss);
-    }
-    return (value ? (zh?'沿栏杆':'Along') : (zh?'垂直栏杆':'Across'))+' · '+(18-misses.length)+' / 18';
+    line(544,28,544,231,ivory,2);
+    return direction+' · CFD '+count+' / 18';
   }
   function scoring(value) {
     grid();

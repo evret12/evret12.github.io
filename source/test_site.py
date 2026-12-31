@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
 
-from build import Edition, ORIGIN, ROOT
+from build import FEATURED, Edition, ORIGIN, ROOT
 from catalog import parse_project, read_catalog
 
 
@@ -47,12 +47,18 @@ class CatalogTests(unittest.TestCase):
             home = edition.base + '/'
             routes = [home, home + 'about/', home + 'cv.html']
             projects = [p['href'] for p in edition.projects]
-            expected.update(ORIGIN + path for path in routes + projects)
+            selected = [p['href'] for p in edition.featured]
+            self.assertEqual(len(set(selected)), len(FEATURED))
+            expected.update(ORIGIN + path for path in routes + selected)
             for route in routes + projects + [home + '404.html']:
                 with self.subTest(route=route):
                     links = Links(local_path(route))
                     if route == home:
-                        self.assertEqual(links.cards, projects)
+                        self.assertEqual(links.cards, selected)
+                    if route in projects:
+                        html = local_path(route).read_text(encoding="utf-8")
+                        self.assertEqual('content="noindex"' in html, route not in selected)
+                        self.assertTrue(any(f'class="next" href="{url}"' in html for url in selected))
                     for target in links.targets:
                         self.assertTrue(local_path(target).is_file(), target)
         self.assertEqual(published, expected)

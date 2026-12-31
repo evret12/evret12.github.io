@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LithoAI — Elton Liu</title>
-  <meta name="description" content="Identify a Chinese inkstone and estimate its volume from a single photograph.">
+  <title>LithoAI — Dengshuo Liu</title>
+  <meta name="description" content="Can a photograph tell the four classic types of Chinese inkstone apart?">
   <meta name="theme-color" content="#fafafa">
+
   <link rel="canonical" href="https://evret12.github.io/work/litho/">
   <link rel="alternate" hreflang="zh-CN" href="https://evret12.github.io/zh/work/litho/">
   <link rel="icon" href="/assets/mark.svg">
@@ -14,11 +15,12 @@
   <script defer src="/assets/site.js"></script>
 
 
+
 </head>
 <body class="detail" id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="shell">
-    <a class="brand" href="/" aria-label="evret12 · Elton Liu, home"><img src="/assets/mark.svg" width="34" height="32" alt="">evret12</a>
+    <a class="brand" href="/" aria-label="evret12 · Dengshuo Liu, home"><img src="/assets/mark.svg" width="34" height="32" alt="">evret12</a>
     <nav aria-label="Main">
       <a href="/#work">Work</a>
       <a href="/about/">About</a>
@@ -27,26 +29,28 @@
     </nav>
   </header>
   <main id="main" class="shell">
-    <a class="inline back" href="/#work"><svg class="icon left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>All work</a>
+    <a class="inline back" href="/#project-litho"><svg class="icon left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>All work</a>
     <article>
       <div class="project-head">
         <div>
-          <p class="kicker">Graphics · Team prototype</p>
+          <p class="kicker">Tools · Team prototype</p>
           <h1>LithoAI</h1>
-          <p class="intro">Identify a Chinese inkstone and estimate its volume from a single photograph.</p>
-          <div class="tech">Computer vision · Voxels</div>
+          <p class="intro">Can a photograph tell the four classic types of Chinese inkstone apart?</p>
+          <div class="tech">Computer vision · Classification</div>
         </div>
         <figure><div class="art litho" style="--transition:cover-litho"><img alt="" width="1152" height="720" loading="eager" src="/assets/covers/litho.webp"></div><figcaption>Project illustration</figcaption></figure>
       </div>
-      <div class="story"><section><h2>The question</h2><p>A photograph can show surface texture and the shape of an ink pool, but it hides the underside of the stone. We split the project into two questions. What kind of inkstone is this, and what shape might it have?</p></section><section><h2>Approach</h2><p>The team paired image classification across four traditional Chinese inkstone families with a voxel reconstruction. A grid of occupied cells gives us a way to inspect the predicted shape from different sides.</p></section><section><h2>What I learned</h2><p>A plausible back surface is still an inference. The reconstruction is useful for exploring a hypothesis about shape, while a physical measurement would require additional views or a scan.</p></section></div>
+
+      <div class="story"><section><h2>The question</h2><p>An inkstone can look very different under warm light or against a dark background. Our team wanted to know whether a classifier could distinguish four traditional types of inkstone in photographs.</p></section><section><h2>Approach</h2><p>I co-developed LithoAI. We trained an image classifier on about 2,000 photographs and checked its predictions on a separate set of 120 images.</p></section><section><h2>Findings &amp; limits</h2><p>The classifier reached 88.3% accuracy on those 120 validation images. A useful next test would photograph the same stones under different lighting to see how often the prediction changes.</p></section></div>
     </article>
     <a class="next" href="/work/listeners/">
       <span>Next project</span>
-      <strong>A change of listeners <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong>
+      <strong>A second set of ears <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong>
     </a></main>
   <footer class="shell" id="contact">
     <div class="foot">
       <div><h2>Get in touch</h2>
+        <a href="mailto:elton@linkscape.app">elton@linkscape.app</a>
         <a href="mailto:eltonlds@163.com">eltonlds@163.com</a>
         <a href="mailto:eltonliu0616@gmail.com">eltonliu0616@gmail.com</a>
       </div>
@@ -56,7 +60,7 @@
         <span>Discord · evret12</span>
       </div>
     </div>
-    <div class="end"><span>© 2026 Elton Liu</span><a href="#top">Back to top<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="end"><span>© 2027 Dengshuo Liu</span><a href="#top">Back to top<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
   </footer>
 </body>
 </html>

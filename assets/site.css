@@ -50,8 +50,8 @@ h1 { font-weight: 630; letter-spacing: -.068em; line-height: 1.03; }
 h2 { font-size: clamp(35px,3.2vw,49px); font-weight: 610; letter-spacing: -.06em; line-height: 1.14; }
 h3 { font-size: 1.42rem; font-weight: 620; letter-spacing: -.04em; line-height: 1.22; }
 :lang(zh-CN):is(h2,h3), body:lang(zh-CN):not(.home) main h1 { letter-spacing: -.025em; }
-:lang(zh-CN):is(.kicker,figcaption,.status) { font-family: inherit; }
-.kicker, .tech, .status, .figure-tools, figcaption {
+:lang(zh-CN):is(.kicker,figcaption) { font-family: inherit; }
+.kicker, .tech, .figure-tools, figcaption {
   font: 500 .77rem/1.5 var(--mono);
   text-transform: uppercase; letter-spacing: .06em;
 }
@@ -65,8 +65,8 @@ h3 { font-size: 1.42rem; font-weight: 620; letter-spacing: -.04em; line-height: 
 }
 .bio { z-index: 1; }
 .hero h1 {
-  font-size: clamp(76px,8.95vw,134px);
-  letter-spacing: -.085em; line-height: 1;
+  font-size: min(6.23vw,91px);
+  letter-spacing: -.074em; line-height: 1;
   margin: .165em 0 .19em -.055em;
   font-weight: 620;
 }
@@ -137,12 +137,14 @@ sup { color: var(--blue); font: 500 .95rem var(--mono); letter-spacing: -.05em; 
 .instrument output { color: #a0bfff; font-variant-numeric: tabular-nums; }
 .instrument input { width: 90%; margin: 0 5%; accent-color: #6083ff; height: 38px; cursor: pointer; }
 #demo small { color: var(--quiet); }
-.card .status { display: none; }
+.credit { display: block; margin-top: .65rem; color: var(--blue); font-size: .85rem; font-weight: 530; }
+.list .credit { margin: 0; color: var(--quiet); }
+
 #gallery.list { display: block; }
-.list .card { display: grid; grid-template-columns: 108px 1fr auto; gap: 2rem; align-items: center; padding: 1rem 0; border-top: 1px solid var(--line); }
+.list .card { display: grid; grid-template-columns: 108px 1fr; gap: 2rem; align-items: center; padding: 1rem 0; border-top: 1px solid var(--line); }
 .list .art { border-radius: 6px; }
 .list h3 { justify-content: start; margin: 0 0 .2rem; gap: .4rem; font-size: 1.22rem; }
-.list .card .status { display: block; color: var(--quiet); }
+
 .more, .foot, .end, .next, .story section { display: flex; justify-content: space-between; gap: 2rem; border-top: 1px solid var(--line); }
 .more { margin-top: 5rem; padding: 4rem 0; align-items: start; }
 .more p { max-width: 55%; font-size: 1.35rem; line-height: 1.55; letter-spacing: -.02em; }
@@ -183,6 +185,7 @@ figcaption { font-size: .67rem; text-align: right; margin-top: .5rem; color: var
 .cv section { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1.45rem; }
 .cv h2 { font-size: 1.8rem; margin-bottom: .7em; }
 .cv h3 { font-size: 1.14em; margin: 1.2em 0 .25em; }
+.cv article > small { display: block; margin-bottom: .4em; color: var(--blue); }
 .cv h3 svg { width: .9em; height: .9em; }
 .cv small, .cvnote { font: 500 .83rem/1.55 var(--mono); color: var(--quiet); letter-spacing: 0; }
 .cvnote { margin-top: 2rem; }
@@ -216,14 +219,13 @@ figcaption { font-size: .67rem; text-align: right; margin-top: .5rem; color: var
   nav { gap: 1.25rem; font-size: .9rem; }
   .lang { padding-left: 1rem; }
   .hero { grid-template-columns: 1fr; padding: 2.5rem 0 1.9rem; gap: 1.35rem; }
-  .hero h1 { font-size: clamp(68px,17.5vw,102px); margin-block: .23em; }
+  .hero h1 { font-size: min(14vw,87px); margin-block: .23em; }
   .hero .intro { font-size: 1.2rem; max-width: 25em; }
   .actions { margin-top: 1.45rem; }
   .actions a { font-size: .92rem; }
   .sculpture { width: 100%; max-width: 480px; margin: 0 auto .75rem; }
   .figure-tools { right: 0; bottom: -19px; }
   #reshape { font-size: .68rem; gap: .3rem; }
-  .list .card .status { display: none; }
   .list .card { grid-template-columns: 82px 1fr; }
   .list .card h3 { font-size: 1.1rem; }
   .list .card p { font-size: .86rem; }
@@ -246,7 +248,7 @@ figcaption { font-size: .67rem; text-align: right; margin-top: .5rem; color: var
   .kicker { font-size: .7rem; letter-spacing: .045em; }
   .hero { padding-top: 2rem; }
   .hero .intro { font-size: clamp(17px,4.75vw,20px); }
-  .filters { gap: .05rem; justify-content: space-between; }
+  .filters { gap: .7rem; }
   .filters button { font-size: clamp(.75rem,3.25vw,.87rem); min-height: 36px; padding-inline: .37em; }
   .filters button:first-child { padding-inline: .72em; }
   .bar { padding-block: 1.3rem 1rem; }
@@ -261,12 +263,12 @@ figcaption { font-size: .67rem; text-align: right; margin-top: .5rem; color: var
   .back { margin-top: 1.5rem; }
   .project-head h1 { font-size: clamp(34px,10vw,48px); }
   .project-head .intro { font-size: 1.18rem; }
-  .cv h1 { font-size: 3.6rem; }
+  .cv h1 { font-size: min(13vw,3.6rem); }
   .cvtop .solid { font-size: .78rem; }
   .emails { flex-direction: column; }
 }
 @media(max-width:370px) {
-  .filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: .1rem; }
+  .filters { gap: .3rem; }
   nav { gap: .62rem; }
   .lang { padding-left: .55rem; }
   .brand img { width: 22px; }

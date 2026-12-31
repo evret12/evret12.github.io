@@ -1,32 +1,39 @@
-humloom / sound / Software / 软件原型 / JUCE · C++ · MIDI
+sustech / research / IEEE SusTech · Minor revisions requested / IEEE SusTech · 收到小修意见 / LinkScape
+Pricing food near expiry|临期食品定价与减排
+When a supermarket discounts food, how much carbon does it save?|超市把临期食品打折卖掉，究竟能减少多少碳排放？
+Imagine buying a discounted loaf of bread. If you would otherwise have bought a fresh loaf, the discount may help avoid future production. If you buy both, the supermarket still throws away less bread, but the effect on emissions is different.|假设你买了一袋打折面包。如果你因此少买一袋新面包，未来的生产需求可能随之下降。如果两袋都买了，超市虽然少扔了一袋，减排效果却不一样。
+Three LinkScape teammates and I studied this distinction using 2.44 million store–product–day observations from one retail chain. We estimated how demand responds to price and used published studies to estimate how often a discounted item replaces a fresh purchase. We then compared pricing policies for four food categories across five modeled regional scenarios.|我和 LinkScape 的三位队友使用一家连锁零售商的 244 万条按门店、商品和日期统计的零售记录，估计需求随价格变化的幅度，再参考已有的促销研究，估计有多少折扣商品替代了原价购买。我们比较了四类食品在五种模拟地区情景下的定价策略。
+At a carbon value of $190 per metric ton of CO₂e, pricing for profit alone captured over 99% of the best combined value of profit and avoided emissions in our model. That leaves less than 1% of combined value to gain by changing prices to account for carbon.|在每吨二氧化碳当量按 190 美元计价的模型中，只追求利润的定价策略，也能达到利润与减排价值合计最优值的 99% 以上。也就是说，把碳价纳入定价决策后，综合价值还能提高的空间不到最优值的 1%。
+
+humloom / sound / Music software / 音乐软件 / C++ · JUCE · MIDI
 Humloom|Humloom
-Turn a hummed melody or a beatboxed rhythm into editable MIDI.|把哼唱和口技变成能继续编辑的 MIDI。
-By the time I open a piano roll and find the first note, I can lose the rhythm of a melody. I wanted to sing it once, hear it on an instrument and fix the few notes that were off.|等我打开钢琴卷帘、找到第一个音，脑子里的节奏可能已经变了。我希望先唱一遍，换个音色听，再去改唱得不准的地方。
-Humloom 1.4 separates melody and percussion takes. In the drum editor, a detected hit can move to another drum, snap partway to the beat or stay exactly where it landed. The Windows prototype exports MIDI and WAV and includes a VST3 build.|Humloom 1.4 分开录制旋律与打击乐。鼓点可以换行、按比例靠近节拍，也可以保留原来的微小时差。Windows 原型支持 MIDI 和 WAV 导出，并有 VST3 版本。
-I checked isolated kicks, snares and closed hi-hats from four held-out performers. The detector found the timing more reliably than the drum type. Free improvisation and overlapping sounds still need separate tests.|我用四位未参与调参的表演者的单类底鼓、军鼓和闭镲录音做了检查。起音时间比鼓件类别更容易识别，自由混打和同时发声还需要单独测试。
+Hum a melody or beatbox a rhythm, then edit the notes as MIDI.|哼一段旋律，或用嘴打个节奏，再把它变成可以修改的 MIDI。
+I play keys and guitar, but humming is often the quickest way to get an idea down. I wanted to keep the timing of a first take and still be able to change a single note.|我弹键盘和吉他，但要把刚想到的旋律记下来，哼一遍往往最快。我希望能保留第一遍哼唱的节奏，又能单独改其中一个音。
+I built a Windows app and a VST3 plug-in. Humloom turns a vocal recording into notes or drum hits. You can change the instrument, move a note, or bring a beat a little closer to the grid before exporting MIDI or audio.|我做了一个 Windows 应用和配套的 VST3 插件。Humloom 把人声录音转成音符或鼓点。你可以换音色、挪动单个音符，或者只把节奏往拍点上拉一点，再导出 MIDI 或音频。
+I checked the drum detector on isolated kick, snare and hi-hat sounds from four performers whose recordings I hadn’t used for tuning. It was better at finding when a hit started than at naming the drum. Overlapping sounds are still a separate challenge.|调完参数后，我用另外四位表演者单独模仿底鼓、军鼓和闭镲的录音做了检查。识别鼓点从哪一刻开始，比判断它是哪种鼓更准。几种声音叠在一起时的表现还需要另测。
 
-cobbl / sound / Live map / 在线应用 / Web Audio · Shanghai
-Cobbl|Cobbl 上海声音地图
-Explore Shanghai through sound, from Wukang Road to the Bund.|从武康路到外滩，沿着声音逛上海。
-What would I remember about a walk if I left the camera at home? Cobbl puts a listening point on a map and lets the sound carry the memory of a place.|如果散步时不带相机，我还会记住什么？我把聆听点放在地图上，让声音唤起对一个地方的记忆。
-The map connects the Bund, Wukang Road and Century Park to a player. You can move between the map and the list, then record a place of your own. New recordings stay on your device by default.|地图把外滩、武康路与世纪公园连接到播放器。你可以在地图和列表之间切换，也能记录自己的地点。新录音默认留在本机。
-The three examples are synthesized sketches. They let you try the map without implying that a particular sound was recorded on location.|三个示例都是合成的声音速写，可用来体验地图。它们没有被当作现场实录。
+cobbl / sound / Sound map / 声音地图 / Web Audio · Shanghai
+Cobbl|Cobbl
+Listen to Shanghai street by street, from a bicycle bell to a ship’s horn.|从武康路的车铃到黄浦江的汽笛，沿着声音逛上海。
+A bell on Wukang Road, a ship’s horn on the Huangpu, birds in Century Park. I wanted a way to explore Shanghai through the sounds people notice there.|武康路的车铃、黄浦江上的汽笛、世纪公园的鸟鸣。我想把大家在上海听见的声音，放回各自发生的地方。
+Cobbl pairs short recordings with places on a map of Shanghai. Contributors can add a photo or a note and choose how precisely to share the location.|Cobbl 把短录音标在上海地图上。投稿人可以附上照片和手记，也可以只公开录音所在的行政区。
+The listening experiment uses two edits of the same eight seconds of water to explore how quickly we notice repetition.|听辨实验把同一段八秒的潮声剪成两个版本，试试你从什么时候开始听出重复。
 
-splats / graphics / Experiment / 实验 / CUDA · 3DGS · CLIP
+splats / graphics / Exploratory notes / 探索笔记 / CUDA · 3DGS · CLIP
 PrioriFastLGS|PrioriFastLGS
 Search a 3D scene with words and inspect the answer from a new angle.|用文字搜索三维场景，再换一个视角检查结果。
 It is easy to recognize a bowl in a photograph. Asking for the same bowl from a different camera turns recognition into a question about geometry.|在一张照片里找到碗很直观。换一台相机再问同一个问题，识别就和几何联系起来了。
 I attach compact visual features to 3D Gaussians, render them from a new camera and compare the decoded features with a text query. The Ramen experiment reserved seven annotated views for evaluation.|我把压缩后的视觉特征附在三维高斯上，从新的相机位置渲染，再把解码后的特征与文本查询比较。Ramen 实验留出七个有标注的视角用于评估。
 The views share reconstruction geometry. A fixed area for retrieval also changes the score for small objects. I use these runs to diagnose the pipeline and keep them separate from published benchmark rankings.|不同视角共享重建几何，固定的检索面积也会影响小物体的分数。我用这些结果诊断流程，没有把它们放进已发表的基准排名。
 
-airflow / simulation / Manuscript draft / 论文草稿 / CFD · Python · Thermal comfort
-Patio airflow|露台风场
-Which fan layouts deserve a second, more expensive simulation?|哪些风扇布局值得再做一次高成本仿真？
-A patio has eighteen seats and two prevailing wind directions. A simple average can hide the seats that receive almost no cooling. I asked how a fast screening model changes the designs we choose to inspect.|一个露台有十八个座位和两个主要风向。取平均值容易掩盖几乎没有降温的座位。我想知道，快速筛选模型会怎样影响下一步要检查的布局。
-I compared a zonal model with archived steady-flow simulations, keeping each seat’s thermal history fixed. The decision rule required at least fifteen seats to meet the cooling target in each wind direction.|我把分区模型与已有的稳态流场仿真作比较，固定各座位的热历史。规则要求每种风向下都至少有十五个座位达到降温目标。
-Calibration improved many local speed estimates but left the shortlist unchanged. None of the fully evaluated pairs passed the detailed two-wind check. The study covers one simulated patio and excludes unconverged cases from decisions.|校准改善了许多局部风速估计，入围名单却没有改变。完成详细评估的风向组合中，没有布局同时通过两种风向。这项研究只涉及一个模拟露台，未收敛的案例不参与判定。
+airflow / research / CFD · Manuscript in preparation / CFD · 论文撰写中 / OpenFOAM · Thermal comfort
+Patio airflow|露台降温与风场仿真
+Which of 125,091 fan layouts can cool 15 of 18 seats in two different winds?|125,091 种风扇布局里，哪些能在两种风向下都让至少 15 个座位降温？
+On a patio with three tables of six, a fan can make one table comfortable and barely reach another. I set a target for individual seats. At least 15 of the 18 seats had to cool by one degree or more in both wind conditions, measured by hourly mean physiological equivalent temperature.|露台上有三张六人桌，风扇可能吹得到一桌，却几乎吹不到另一桌。我把目标定到座位上。沿栏杆和垂直栏杆两种来风条件下，都要至少有 15 个座位的逐时平均生理等效温度降低 1°C。
+I built a fast airflow model to screen 125,091 layouts and checked selected placements with steady-state CFD in OpenFOAM. I then recalibrated the fast model and repeated the screening to see whether more accurate wind speeds would lead me to pick different designs.|我先建立快速的分区气流模型筛选 125,091 种布局，再用 OpenFOAM 对部分方案做稳态流场仿真。随后我重新校准快速模型，想看看风速估计更准之后，选出来的方案会不会变。
+Calibration reduced wind speed error in 16 of 22 converged cases. The shortlist stayed the same. Both versions of the fast model passed the same seven of nine complete wind pairs. None of the nine passed both winds in CFD. These results concern one simulated patio, with unconverged runs excluded from the decisions.|在 22 个收敛的工况中，校准让其中 16 个的风速误差变小了，入围名单却没有变。能完整比较两个风向的九组方案中，校准前后都是同样七组通过初筛，进一步用 CFD 核验时，没有一组在两种风向下都达标。研究只涉及一个模拟露台，未收敛的工况没有参与判断。
 
-scoring / learning / Research draft / 研究草稿 / World models · Planning
+scoring / learning / Exploratory notes / 探索笔记 / World models · Planning
 When to score|何时评分
 A few frames can change how a planner ranks the same action.|把评分时刻挪动几帧，同一个动作的排名就可能改变。
 A paddle reaches the ball. A moment later the ball has bounced away. A planner that measures distance only at the last frame can penalize a perfectly timed interception.|挡板接住球，下一刻球就弹开了。如果只在最后一帧测量距离，时机恰好的拦截也可能受到惩罚。
@@ -40,16 +47,16 @@ During a study session, even opening a playlist can break concentration. Our tea
 The project combines a wired physiological sensor prototype with a player that can replay simulated inputs. We worked on pulse and skin conductance signals, a Bluetooth interface and controls for playback speed, gain and tone.|项目把有线生理信号采集原型与可以回放模拟输入的播放器结合起来。我们探索了脉搏、皮电信号、蓝牙接口，以及播放速度、增益与音色控制。
 We can test the interface and playback logic with recorded or simulated traces. Continuous operation on a wearable and any effect on attention remain open questions.|录制或模拟的信号可用于检查界面和播放逻辑。可穿戴设备能否持续运行、是否影响注意力，仍需验证。
 
-litho / graphics / Team prototype / 团队原型 / Computer vision · Voxels
+litho / tools / Team prototype / 团队原型 / Computer vision · Classification
 LithoAI|LithoAI 砚台识别
-Identify a Chinese inkstone and estimate its volume from a single photograph.|从单张照片辨认中国砚台，并估计它的三维形体。
-A photograph can show surface texture and the shape of an ink pool, but it hides the underside of the stone. We split the project into two questions. What kind of inkstone is this, and what shape might it have?|照片可以显示表面纹理和砚池轮廓，却看不到砚台底部。团队把问题分为两步。它属于哪一类名砚？它可能是什么形状？
-The team paired image classification across four traditional Chinese inkstone families with a voxel reconstruction. A grid of occupied cells gives us a way to inspect the predicted shape from different sides.|我们结合了四大名砚图像分类与体素重建。用网格记录空间中的占用情况，就能从不同角度检查预测形体。
-A plausible back surface is still an inference. The reconstruction is useful for exploring a hypothesis about shape, while a physical measurement would require additional views or a scan.|合理的背面仍然是推断结果。重建可以用来探索形状假设，真正的尺寸测量还需要更多视角或扫描。
+Can a photograph tell the four classic types of Chinese inkstone apart?|只看照片，能分辨出中国四大名砚吗？
+An inkstone can look very different under warm light or against a dark background. Our team wanted to know whether a classifier could distinguish four traditional types of inkstone in photographs.|同一方砚台，换了光线或背景，照片里的色泽就会不同。我们想知道，图像分类模型能否从照片中辨认出四大名砚。
+I co-developed LithoAI. We trained an image classifier on about 2,000 photographs and checked its predictions on a separate set of 120 images.|我参与开发了 LithoAI。我们用约 2,000 张照片训练图像分类模型，再用另外 120 张图片检验识别效果。
+The classifier reached 88.3% accuracy on those 120 validation images. A useful next test would photograph the same stones under different lighting to see how often the prediction changes.|在这 120 张验证图片上，模型的分类准确率为 88.3%。接下来可以把同一方砚台放在不同光线下拍摄，观察模型的判断是否随之改变。
 
 listeners / sound / Research draft / 研究草稿 / ARAUSv2 · CLAP
-A change of listeners|换一组听众
-Would another group of listeners choose the same sound to add?|换一组听众，还会选出同一种声音吗？
+A second set of ears|换一组听众
+If one group likes a sound added to a street recording, will another group agree?|给街头录音配上另一种声音，换一批人听，还会觉得更悦耳吗？
 A model may predict that one city soundscape is more pleasant than another. Choosing what to add to a particular recording asks a harder question about small differences within the same scene.|模型也许能预测哪段城市声景更悦耳。但给同一段录音挑选要添加的声音，需要辨别同一场景内部的细微差异。
 I separated the people whose ratings guided a choice from those whose ratings evaluated it. I also compared a frozen audio model with simpler policies based on the kind of sound and its level.|我把用于选择方案的听众和用于评价方案的听众分开，再将冻结的音频模型与只考虑声音类别和音量的简单策略比较。
 The apparent benefit weakened when listeners changed. Across the tested budgets, uncertainty intervals included zero for the model’s extra value over the simpler policy.|更换听众后，原先看起来的收益减弱了。在测试过的预算下，模型相对简单策略的额外价值区间都包含零。

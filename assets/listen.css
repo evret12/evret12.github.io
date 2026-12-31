@@ -1,0 +1,82 @@
+.cobbl-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 2.4rem 0; }
+.cobbl-head h1 { font-size: clamp(52px,6vw,84px); }
+.cobbl-head .intro { width: 62%; max-width: 35em; font-size: clamp(18px,1.5vw,22px); }
+.listen { margin-bottom: 2.5rem; }
+.destinations { display: grid; gap: 1rem; color: var(--blue); }
+.story p + p, .story p + a { margin-top: 1.2rem; }
+.listen .tag { font-size: .83rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+.listen button:focus-visible { outline-color: currentColor; }
+.listen .timeline input { cursor: pointer; }
+/* An illustrated listening room, with progress sampled from the original WAVs. */
+.poster{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:2.57;border-radius:13px;background:#0a1c2c;color:white;min-height:370px}
+.scene,.poster:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center;z-index:-2}
+.poster:after{content:"";z-index:-1;background:linear-gradient(0deg,#041322eb,transparent 35%),linear-gradient(90deg,#031325ad,transparent 63%)}
+.sleeve{position:absolute;left:4.5%;top:13%;max-width:75%}
+.tag{display:flex;align-items:center;gap:.6rem}
+.sleeve .tag{color:#fff2d7}
+.sleeve .tag .icon{color:#ff9965;font-size:1.4rem}
+.sleeve h2{font-size:clamp(54px,5.7vw,86px);line-height:1;margin:.34em 0 .03em -.03em;font-weight:440}
+.sleeve p{font-size:clamp(18px,1.55vw,24px);line-height:1.45}
+.deck,.now,.skip-track{display:flex;align-items:center}
+.deck{position:absolute;inset:auto 4.5% 6%;gap:1.3rem}
+.deck button{display:grid;place-items:center;color:white}
+.deck .play{border-radius:50%;width:52px;height:52px;flex:none;color:var(--ink);background:white}
+.deck .play:hover{background:#ffdfbc;color:var(--ink)}
+.play .icon{font-size:1.36rem}
+.play:not(.playing) .stop,.playing .start{display:none}
+.now{flex-direction:column;align-items:start;min-width:8.8rem}
+.now b{font-size:1.09rem;font-weight:600}
+.now small{font-size:.78rem;color:#eee}
+.timeline{flex:1;height:42px;position:relative;min-width:50px}
+.timeline canvas,.timeline input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.timeline input{opacity:0}
+.timeline:focus-within{outline:2px solid white;outline-offset:3px}
+.clock,.index{font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.skip-track{padding-left:1rem;border-left:1px solid #ffffff70}
+.skip-track button{width:43px;height:42px;font-size:1.15rem}
+.skip-track button:hover{color:#ffb486}
+.places{display:flex;justify-content:center;gap:2.3rem;margin-top:1rem}
+.places button{padding:.7rem 0;color:var(--quiet);border-bottom:2px solid transparent}
+.places span{margin-right:.65rem;font-size:.82rem}
+.places [aria-pressed=true],.places button:hover{color:var(--blue);border-color:currentColor}
+.fallback{padding:1em 0}
+.fallback a{color:var(--blue);text-decoration:underline;text-underline-offset:.22em}
+@media(max-width:1020px) {
+  .deck{gap:.85rem}
+  .now{min-width:7.7rem}
+  .skip-track{padding-left:.4rem}
+  .index{display:none}
+}
+@media(max-width:800px) {
+  .cobbl-head { display: block; padding: 1.8rem 0; }
+  .cobbl-head .intro { width: 100%; margin-top: 1rem; }
+  .poster{min-height:410px}
+  .sleeve{top:12%}
+  .deck{display:grid;grid-template-columns:auto 1fr auto;gap:.25rem .85rem}
+  .timeline{grid-area:2/1/3/3;height:29px}
+  .clock{grid-area:2/3;justify-self:center}
+  .skip-track{border:0}
+  .deck .play{width:46px;height:46px}
+  .deck .index{display:block}
+}
+@media(max-width:640px) {
+  .poster{border-radius:10px;min-height:440px;aspect-ratio:auto}
+  .poster:after{background:linear-gradient(0deg,#031324f0,transparent 47%),linear-gradient(145deg,#001426e0,transparent 72%)}
+  .scene{object-position:62% center}
+  .sleeve{left:6%;top:9%;max-width:90%}
+  .sleeve h2{font-size:min(12vw,3.2rem)}
+  .deck{left:6%;right:6%;gap:.6rem}
+  .deck .index{display:none}
+  .now b{font-size:.97rem}
+  .now small{font-size:.7rem;line-height:1.25}
+  .now{min-width:0}
+  .skip-track{padding:0}
+  .places{gap:.7rem;justify-content:space-between}
+  .places button{font-size:.85rem}
+  .places span{display:none}
+}
+@media(max-width:385px) {
+  .deck{left:4%;right:4%;gap:.4rem}
+  .deck .play{width:40px;height:40px}
+  .skip-track button{width:36px}
+}

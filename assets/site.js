@@ -29,9 +29,7 @@ function connectBackLink(back) {
   const fromHome = referrer && referrer.origin === location.origin && referrer.pathname === home.pathname;
   if (!suffix && !fromHome) return;
 
-  const slug = location.pathname.split('/work/')[1].split('/')[0];
   home.search = suffix;
-  home.hash = 'project-' + slug;
   back.href = home;
   const label = document.documentElement.lang === 'en' ? 'Back to work' : '返回项目列表';
   back.replaceChildren(back.querySelector('svg'), label);

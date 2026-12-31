@@ -4,13 +4,13 @@ Run `python source/build.py` from the repository root with Python 3.10 or newer.
 
 ## Editing
 
-- Edit the two UTF-8 text files in this folder. The order is projects followed by studies. A blank line separates entries.
+- Edit the two UTF-8 text files in this folder. The FEATURED tuple in build.py sets the homepage, next-project order and sitemap. Other entries retain their bilingual URLs with noindex and stay out of the gallery. A blank line separates entries.
 - The first line has five fields separated by ` / `. Give the slug, category key, English status, Chinese status and tools.
 - Each of the next five lines has English and Chinese text separated by `|`. These hold the title, short description, question, approach and limitations.
 - Add a cover in `assets/covers/<slug>.webp` with an 8:5 aspect ratio. Cobbl has a separate map preview.
 - The generator also owns About, CV, navigation, paired language URLs and the sitemap. Keep the generated pages in the same commit as the source. Remove stale directories in both editions if a slug is retired.
-- The five interactive examples use illustrative data in `assets/exhibit.js`. The home page sculpture is rendered in `assets/sculpture.js` with a static fallback.
-- The sound map under `cobbl-shanghai/` is a separate deployment and is never written by this generator.
+- The airflow comparison uses counts from layout D in the 7.5 m domain. The four other examples use illustrative data in `assets/exhibit.js`. The home page sculpture is rendered in `assets/sculpture.js` with a static fallback.
+- The Cobbl detail page uses three synthesized WAV files from the demo manifest. Use an HTTP server supporting byte ranges to test seeking. The sound map under `cobbl-shanghai/` is a separate deployment and is never written by this generator.
 
 ## Checks
 

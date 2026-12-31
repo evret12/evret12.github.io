@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>何时评分 — Elton Liu</title>
+  <title>何时评分 — Dengshuo Liu</title>
   <meta name="description" content="把评分时刻挪动几帧，同一个动作的排名就可能改变。">
   <meta name="theme-color" content="#fafafa">
+  <meta name="robots" content="noindex">
   <link rel="canonical" href="https://evret12.github.io/zh/work/scoring/">
   <link rel="alternate" hreflang="en" href="https://evret12.github.io/work/scoring/">
   <link rel="icon" href="/assets/mark.svg">
@@ -14,11 +15,12 @@
   <script defer src="/assets/site.js"></script>
 
   <script defer src="/assets/exhibit.js"></script>
+
 </head>
 <body class="detail" id="top">
   <a class="skip" href="#main">跳到正文</a>
   <header class="shell">
-    <a class="brand" href="/zh/" aria-label="evret12 · Elton Liu 首页"><img src="/assets/mark.svg" width="34" height="32" alt="">evret12</a>
+    <a class="brand" href="/zh/" aria-label="evret12 · Dengshuo Liu 首页"><img src="/assets/mark.svg" width="34" height="32" alt="">evret12</a>
     <nav aria-label="主导航">
       <a href="/zh/#work">项目</a>
       <a href="/zh/about/">关于</a>
@@ -31,14 +33,15 @@
     <article>
       <div class="project-head">
         <div>
-          <p class="kicker">机器学习 · 研究草稿</p>
+          <p class="kicker">机器学习 · 探索笔记</p>
           <h1>何时评分</h1>
           <p class="intro">把评分时刻挪动几帧，同一个动作的排名就可能改变。</p>
           <div class="tech">World models · Planning</div>
         </div>
         <figure><div class="art scoring" style="--transition:cover-scoring"><img alt="" width="1152" height="720" loading="eager" src="/assets/covers/scoring.webp"></div><figcaption>项目示意图</figcaption></figure>
       </div>
-      <div class="story"><section><h2>研究问题</h2><p>挡板接住球，下一刻球就弹开了。如果只在最后一帧测量距离，时机恰好的拦截也可能受到惩罚。</p></section><section><h2>做法</h2><p>我在 Pong、Breakout 和 Ms. Pac-Man 中比较事件时刻与固定终点的评分。不同模型和规划器共用配对的初始状态，以便单独改变评分时机。</p></section><section id="demo" hidden data-kind="scoring">
+
+      <div class="story"><section><h2>问题</h2><p>挡板接住球，下一刻球就弹开了。如果只在最后一帧测量距离，时机恰好的拦截也可能受到惩罚。</p></section><section><h2>做法</h2><p>我在 Pong、Breakout 和 Ms. Pac-Man 中比较事件时刻与固定终点的评分。不同模型和规划器共用配对的初始状态，以便单独改变评分时机。</p></section><noscript></noscript><section id="demo" hidden data-kind="scoring">
         <h2>动手试试</h2>
         <div>
           <p>拖动至第 12 帧的碰撞时刻，再继续向后看。碰撞后距离变远，成功拦截也可能被误判。</p>
@@ -49,15 +52,16 @@
           </div>
           <small>使用合成数据的交互示意</small>
         </div>
-      </section><section><h2>观察与局限</h2><p>在这些实验里，改变评分规则的影响常常超过更换预测模型。现在比较规划器时，我也会把评估规则作为实验变量。</p></section></div>
+      </section><section><h2>结果与局限</h2><p>在这些实验里，改变评分规则的影响常常超过更换预测模型。现在比较规划器时，我也会把评估规则作为实验变量。</p></section></div>
     </article>
-    <a class="next" href="/zh/work/pomoflow/">
+    <a class="next" href="/zh/work/sustech/">
       <span>下一个项目</span>
-      <strong>PomoFlow <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong>
+      <strong>临期食品定价与减排 <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong>
     </a></main>
   <footer class="shell" id="contact">
     <div class="foot">
       <div><h2>联系我</h2>
+        <a href="mailto:elton@linkscape.app">elton@linkscape.app</a>
         <a href="mailto:eltonlds@163.com">eltonlds@163.com</a>
         <a href="mailto:eltonliu0616@gmail.com">eltonliu0616@gmail.com</a>
       </div>
@@ -67,7 +71,7 @@
         <span>Discord · evret12</span>
       </div>
     </div>
-    <div class="end"><span>© 2026 Elton Liu</span><a href="#top">回到顶部<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="end"><span>© 2027 Dengshuo Liu</span><a href="#top">回到顶部<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
   </footer>
 </body>
 </html>

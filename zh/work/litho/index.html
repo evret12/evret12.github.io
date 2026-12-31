@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LithoAI 砚台识别 — Elton Liu</title>
-  <meta name="description" content="从单张照片辨认中国砚台，并估计它的三维形体。">
+  <title>LithoAI 砚台识别 — Dengshuo Liu</title>
+  <meta name="description" content="只看照片，能分辨出中国四大名砚吗？">
   <meta name="theme-color" content="#fafafa">
+
   <link rel="canonical" href="https://evret12.github.io/zh/work/litho/">
   <link rel="alternate" hreflang="en" href="https://evret12.github.io/work/litho/">
   <link rel="icon" href="/assets/mark.svg">
@@ -14,11 +15,12 @@
   <script defer src="/assets/site.js"></script>
 
 
+
 </head>
 <body class="detail" id="top">
   <a class="skip" href="#main">跳到正文</a>
   <header class="shell">
-    <a class="brand" href="/zh/" aria-label="evret12 · Elton Liu 首页"><img src="/assets/mark.svg" width="34" height="32" alt="">evret12</a>
+    <a class="brand" href="/zh/" aria-label="evret12 · Dengshuo Liu 首页"><img src="/assets/mark.svg" width="34" height="32" alt="">evret12</a>
     <nav aria-label="主导航">
       <a href="/zh/#work">项目</a>
       <a href="/zh/about/">关于</a>
@@ -27,18 +29,19 @@
     </nav>
   </header>
   <main id="main" class="shell">
-    <a class="inline back" href="/zh/#work"><svg class="icon left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>全部项目</a>
+    <a class="inline back" href="/zh/#project-litho"><svg class="icon left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>全部项目</a>
     <article>
       <div class="project-head">
         <div>
-          <p class="kicker">图形 · 团队原型</p>
+          <p class="kicker">工具 · 团队原型</p>
           <h1>LithoAI 砚台识别</h1>
-          <p class="intro">从单张照片辨认中国砚台，并估计它的三维形体。</p>
-          <div class="tech">Computer vision · Voxels</div>
+          <p class="intro">只看照片，能分辨出中国四大名砚吗？</p>
+          <div class="tech">Computer vision · Classification</div>
         </div>
         <figure><div class="art litho" style="--transition:cover-litho"><img alt="" width="1152" height="720" loading="eager" src="/assets/covers/litho.webp"></div><figcaption>项目示意图</figcaption></figure>
       </div>
-      <div class="story"><section><h2>研究问题</h2><p>照片可以显示表面纹理和砚池轮廓，却看不到砚台底部。团队把问题分为两步。它属于哪一类名砚？它可能是什么形状？</p></section><section><h2>做法</h2><p>我们结合了四大名砚图像分类与体素重建。用网格记录空间中的占用情况，就能从不同角度检查预测形体。</p></section><section><h2>观察与局限</h2><p>合理的背面仍然是推断结果。重建可以用来探索形状假设，真正的尺寸测量还需要更多视角或扫描。</p></section></div>
+
+      <div class="story"><section><h2>问题</h2><p>同一方砚台，换了光线或背景，照片里的色泽就会不同。我们想知道，图像分类模型能否从照片中辨认出四大名砚。</p></section><section><h2>做法</h2><p>我参与开发了 LithoAI。我们用约 2,000 张照片训练图像分类模型，再用另外 120 张图片检验识别效果。</p></section><section><h2>结果与局限</h2><p>在这 120 张验证图片上，模型的分类准确率为 88.3%。接下来可以把同一方砚台放在不同光线下拍摄，观察模型的判断是否随之改变。</p></section></div>
     </article>
     <a class="next" href="/zh/work/listeners/">
       <span>下一个项目</span>
@@ -47,6 +50,7 @@
   <footer class="shell" id="contact">
     <div class="foot">
       <div><h2>联系我</h2>
+        <a href="mailto:elton@linkscape.app">elton@linkscape.app</a>
         <a href="mailto:eltonlds@163.com">eltonlds@163.com</a>
         <a href="mailto:eltonliu0616@gmail.com">eltonliu0616@gmail.com</a>
       </div>
@@ -56,7 +60,7 @@
         <span>Discord · evret12</span>
       </div>
     </div>
-    <div class="end"><span>© 2026 Elton Liu</span><a href="#top">回到顶部<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="end"><span>© 2027 Dengshuo Liu</span><a href="#top">回到顶部<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
   </footer>
 </body>
 </html>

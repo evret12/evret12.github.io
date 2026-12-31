@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Humloom — Elton Liu</title>
-  <meta name="description" content="Turn a hummed melody or a beatboxed rhythm into editable MIDI.">
+  <title>Humloom — Dengshuo Liu</title>
+  <meta name="description" content="Hum a melody or beatbox a rhythm, then edit the notes as MIDI.">
   <meta name="theme-color" content="#fafafa">
+
   <link rel="canonical" href="https://evret12.github.io/work/humloom/">
   <link rel="alternate" hreflang="zh-CN" href="https://evret12.github.io/zh/work/humloom/">
   <link rel="icon" href="/assets/mark.svg">
@@ -14,11 +15,12 @@
   <script defer src="/assets/site.js"></script>
 
   <script defer src="/assets/exhibit.js"></script>
+
 </head>
 <body class="detail" id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="shell">
-    <a class="brand" href="/" aria-label="evret12 · Elton Liu, home"><img src="/assets/mark.svg" width="34" height="32" alt="">evret12</a>
+    <a class="brand" href="/" aria-label="evret12 · Dengshuo Liu, home"><img src="/assets/mark.svg" width="34" height="32" alt="">evret12</a>
     <nav aria-label="Main">
       <a href="/#work">Work</a>
       <a href="/about/">About</a>
@@ -27,18 +29,19 @@
     </nav>
   </header>
   <main id="main" class="shell">
-    <a class="inline back" href="/#work"><svg class="icon left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>All work</a>
+    <a class="inline back" href="/#project-humloom"><svg class="icon left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>All work</a>
     <article>
       <div class="project-head">
         <div>
-          <p class="kicker">Sound · Software</p>
+          <p class="kicker">Sound · Music software</p>
           <h1>Humloom</h1>
-          <p class="intro">Turn a hummed melody or a beatboxed rhythm into editable MIDI.</p>
-          <div class="tech">JUCE · C++ · MIDI</div>
+          <p class="intro">Hum a melody or beatbox a rhythm, then edit the notes as MIDI.</p>
+          <div class="tech">C++ · JUCE · MIDI</div>
         </div>
         <figure><div class="art humloom" style="--transition:cover-humloom"><img alt="" width="1152" height="720" loading="eager" src="/assets/covers/humloom.webp"></div><figcaption>Project illustration</figcaption></figure>
       </div>
-      <div class="story"><section><h2>The question</h2><p>By the time I open a piano roll and find the first note, I can lose the rhythm of a melody. I wanted to sing it once, hear it on an instrument and fix the few notes that were off.</p></section><section><h2>Approach</h2><p>Humloom 1.4 separates melody and percussion takes. In the drum editor, a detected hit can move to another drum, snap partway to the beat or stay exactly where it landed. The Windows prototype exports MIDI and WAV and includes a VST3 build.</p></section><section id="demo" hidden data-kind="humloom">
+
+      <div class="story"><section><h2>The question</h2><p>I play keys and guitar, but humming is often the quickest way to get an idea down. I wanted to keep the timing of a first take and still be able to change a single note.</p></section><section><h2>Approach</h2><p>I built a Windows app and a VST3 plug-in. Humloom turns a vocal recording into notes or drum hits. You can change the instrument, move a note, or bring a beat a little closer to the grid before exporting MIDI or audio.</p></section><noscript></noscript><section id="demo" hidden data-kind="humloom">
         <h2>Try it</h2>
         <div>
           <p>Move each onset toward its nearest grid line. The hollow marks keep the original timing.</p>
@@ -49,15 +52,16 @@
           </div>
           <small>Illustration with synthetic data</small>
         </div>
-      </section><section><h2>What I learned</h2><p>I checked isolated kicks, snares and closed hi-hats from four held-out performers. The detector found the timing more reliably than the drum type. Free improvisation and overlapping sounds still need separate tests.</p></section></div>
+      </section><section><h2>Findings &amp; limits</h2><p>I checked the drum detector on isolated kick, snare and hi-hat sounds from four performers whose recordings I hadn’t used for tuning. It was better at finding when a hit started than at naming the drum. Overlapping sounds are still a separate challenge.</p></section></div>
     </article>
-    <a class="next" href="/work/cobbl/">
+    <a class="next" href="/work/litho/">
       <span>Next project</span>
-      <strong>Cobbl <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong>
+      <strong>LithoAI <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong>
     </a></main>
   <footer class="shell" id="contact">
     <div class="foot">
       <div><h2>Get in touch</h2>
+        <a href="mailto:elton@linkscape.app">elton@linkscape.app</a>
         <a href="mailto:eltonlds@163.com">eltonlds@163.com</a>
         <a href="mailto:eltonliu0616@gmail.com">eltonliu0616@gmail.com</a>
       </div>
@@ -67,7 +71,7 @@
         <span>Discord · evret12</span>
       </div>
     </div>
-    <div class="end"><span>© 2026 Elton Liu</span><a href="#top">Back to top<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="end"><span>© 2027 Dengshuo Liu</span><a href="#top">Back to top<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
   </footer>
 </body>
 </html>

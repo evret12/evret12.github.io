@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from html import escape
 import re
 
-CATEGORIES = dict(sound='Sound|声音', graphics='Graphics|图形', learning='ML|机器学习',
+CATEGORIES = dict(research='Research|研究', tools='Tools|工具', sound='Sound|声音', graphics='Graphics|图形', learning='ML|机器学习',
                   simulation='Simulation|仿真', studies='Other|其他')
 
 FIELDS = ('title', 'short', 'question', 'method', 'limits')
